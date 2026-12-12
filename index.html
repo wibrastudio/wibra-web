@@ -176,9 +176,13 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .cc-stage{--ow:20vw;--mw:36vw;--g:calc((100vw - 2 * var(--ow) - var(--mw)) / 4)}
 @media (max-width:760px){
   /* celular: tarjetas más grandes y juntas, integradas bajo "Selected work" */
-  .cc-stage{--ow:28vw;--mw:38vw}
-  .cc-col{gap:2.6vw}
-  .cc-mid .cc-item:not(.cc-main){width:78%}
+  .cc-stage{--ow:30vw;--mw:36vw;--g:1.2vw;--x0:calc((100vw - 2 * var(--ow) - var(--mw) - 2 * var(--g)) / 2)}
+  .cc-col{gap:var(--g)}
+  .cc-stage .cc-col:nth-child(1){left:var(--x0)}
+  .cc-stage .cc-col:nth-child(2){left:calc(var(--x0) + var(--ow) + var(--g))}
+  .cc-stage .cc-col:nth-child(3){left:calc(var(--x0) + var(--ow) + var(--mw) + 2 * var(--g))}
+  .cc-mid .cc-item:not(.cc-main){width:84%}
+  .cc-out{justify-content:flex-start}
 }
 .cc-col{position:absolute;left:0;top:0;width:var(--ow);display:flex;flex-direction:column;justify-content:space-between;gap:max(3vw,8vh)}
 .cc-col.cc-mid{width:var(--mw);align-items:center}
@@ -1195,7 +1199,7 @@ window.wibraWork = (() => {
     head.style.fontSize = (100 * (stage.clientWidth * .96) / w) + 'px';
     const narrow = stage.clientWidth <= 760;
     // celular: las tarjetas arrancan sobre la palabra, que se tiñe al pasar por encima (como en desktop)
-    const off = narrow ? head.offsetTop + head.offsetHeight * .25 : head.offsetTop + head.offsetHeight + Math.max(14, vh * .02);
+    const off = narrow ? head.offsetTop - 14 : head.offsetTop + head.offsetHeight + Math.max(14, vh * .02);
     const room = vh - off;
     mid.style.height = 'auto';
     H = mid.offsetHeight;
@@ -1207,7 +1211,7 @@ window.wibraWork = (() => {
       outs.forEach(c => c.style.top = (vh - H) + 'px');
     } else if (narrow) {
       // celular: bloque compacto; los costados bajan y el centro sube cruzando la palabra
-      travel = Math.max(0, Math.min(room - H - 90, vh * .3));
+      travel = Math.max(0, Math.min(room - H - 110, vh * .3));
       mid.style.top = (off + travel) + 'px';
       outs.forEach(c => c.style.top = off + 'px');
     } else {

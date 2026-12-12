@@ -472,8 +472,9 @@ em,.it{color:var(--yellow)}
 .work-intro p,.sec-head p{color:var(--muted)}
 .cc-stage{background:var(--night)}
 .cc-head{font-family:var(--sans);font-weight:300;letter-spacing:-.05em}
-/* "Selected work" arriba de los trabajos, en el flujo de la página */
-.work > .cc-head{position:relative;left:auto;right:auto;bottom:auto;mix-blend-mode:normal;color:var(--cream);margin:0 0 clamp(12px,3vh,32px);overflow:hidden}
+/* "Selected work" fijo arriba del escenario: acompaña todo el recorrido del portfolio */
+.work{padding-top:clamp(40px,8vh,90px)}
+.cc-stage .cc-head{top:84px;bottom:auto;transform-origin:50% 100%}
 .cc-back,.gal-btn{background:rgba(241,238,255,.06);border:1px solid rgba(241,238,255,.22);color:var(--cream)}
 .cc-back:hover,.gal-btn:hover{background:var(--cream);color:var(--night)}
 .cc-back{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
@@ -645,12 +646,8 @@ footer{background:var(--night);border-top:1px solid var(--line)}
 
   <!-- PORTFOLIO -->
   <section class="work" id="trabajos">
-    <div class="wrap work-intro">
-      <p data-en="Some of the brands that trusted us. Every project, a style of its own.">Algunas de las marcas que confiaron en nosotros. Cada proyecto, con un estilo propio.</p>
-    </div>
     <!-- Columnas a contramano: el scroll sube la columna central y baja las de los costados.
          Reemplazar cada .cover-in por la imagen real del proyecto: <img src="work/pioneer.jpg" alt=""> -->
-    <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
     <div class="cc-runway" id="cc-runway">
       <div class="cc-stage" id="cc-stage">
         <div class="cc-col cc-out">
@@ -670,6 +667,7 @@ footer{background:var(--night);border-top:1px solid var(--line)}
           <span class="gal-count" id="gal-count" aria-live="polite">01 / 08</span>
           <button type="button" class="gal-btn" data-dir="1" aria-label="Portada siguiente" data-en-aria-label="Next cover"><span aria-hidden="true">→</span></button>
         </div>
+        <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
         <button class="cc-back" type="button" id="cc-back" hidden><span aria-hidden="true">←</span> <span data-en="Back">Volver</span></button>
         <div class="cc-title-wrap" aria-live="polite"><p class="cc-title" id="cc-title"></p></div>
       </div>
@@ -1227,7 +1225,7 @@ window.wibraWork = (() => {
       p.el.style.opacity = p.o === 1 ? '' : String(1 - e);
     });
     const eh = expoInOut(clamp(T / DUR, 0, 1));
-    head.style.transform = eh ? `translateY(${300 * eh}%) scaleY(${1 + 3 * eh})` : '';
+    head.style.transform = eh ? `translateY(${-300 * eh}%) scaleY(${1 + 3 * eh})` : '';
     const et = expoInOut(clamp((T - TITLE_DELAY) / (DUR - TITLE_DELAY), 0, 1));
     title.style.transform = `translateY(${-100 * (1 - et)}%) scaleY(${1 + 2 * (1 - et)})`;
     title.style.opacity = String(et ? 1 : 0);

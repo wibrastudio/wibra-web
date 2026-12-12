@@ -514,6 +514,10 @@ footer{background:var(--night);border-top:1px solid var(--line)}
 .big em{font-family:var(--serif);letter-spacing:-.02em;background:linear-gradient(100deg,#E4DEFF,var(--beam) 50%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
 .foot-row{color:var(--muted)}
 
+/* franja entre Proceso y Equipo: corre al revés que la del hero */
+.band-energy .track{animation-direction:reverse;animation-duration:36s}
+.band-energy .track span:nth-child(2n){font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:-.01em;color:var(--yellow);font-size:clamp(2rem,4.3vw,4.1rem)}
+
 /* barra de contacto en celular */
 .dock-wa{background:var(--cream)}
 .wa-ico::after{border-color:var(--night)}
@@ -682,6 +686,11 @@ footer{background:var(--night);border-top:1px solid var(--line)}
   </section>
 
   <!-- EQUIPO -->
+  <!-- FRANJA: We are WIBRA, we are energy (igual en los dos idiomas) -->
+  <div class="band band-energy" aria-hidden="true">
+    <div class="track"><span>We are WIBRA</span><span>We are energy</span><span>We are WIBRA</span><span>We are energy</span><span>We are WIBRA</span><span>We are energy</span><span>We are WIBRA</span><span>We are energy</span><span>We are WIBRA</span><span>We are energy</span><span>We are WIBRA</span><span>We are energy</span></div>
+  </div>
+
   <section class="team" id="equipo">
     <div class="wrap">
       <div class="sec-head">

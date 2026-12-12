@@ -1152,27 +1152,29 @@ window.wibraWork = (() => {
 
   function layout() {
     vh = innerHeight;
+    // título a todo el ancho, fijo arriba; las imágenes arrancan justo debajo
+    head.style.fontSize = '100px';
+    const w = headSpan.getBoundingClientRect().width || 1;
+    head.style.fontSize = (100 * (stage.clientWidth * .96) / w) + 'px';
+    const off = head.offsetTop + head.offsetHeight + Math.max(14, vh * .02);
+    const room = vh - off;
     mid.style.height = 'auto';
     H = mid.offsetHeight;
     outs.forEach(c => c.style.height = H + 'px');
-    if (H >= vh) {
+    if (H >= room) {
       // la pista mide lo mismo que una columna: centro arriba→sube, costados abajo→bajan
-      travel = H - vh;
-      mid.style.top = '0px';
+      travel = H - room;
+      mid.style.top = off + 'px';
       outs.forEach(c => c.style.top = (vh - H) + 'px');
     } else {
-      // columnas más cortas que la pantalla (celulares): mismo contramovimiento, centrado
-      travel = Math.min(vh - H, vh * .35);
-      const base = (vh - H) / 2;
+      // columnas más cortas que el espacio (celulares): mismo contramovimiento, centrado
+      travel = Math.min(room - H, room * .35);
+      const base = off + (room - H) / 2;
       mid.style.top = (base + travel / 2) + 'px';
       outs.forEach(c => c.style.top = (base - travel / 2) + 'px');
     }
     runway.style.height = (vh + travel) + 'px';
     stage.style.height = vh + 'px';
-    // título a todo el ancho del borde inferior
-    head.style.fontSize = '100px';
-    const w = headSpan.getBoundingClientRect().width || 1;
-    head.style.fontSize = (100 * (stage.clientWidth * .96) / w) + 'px';
     readScroll(); smooth = target; applied = -1; paint();
   }
   function readScroll() {

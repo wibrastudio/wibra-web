@@ -1159,7 +1159,8 @@ ${d.get('mensaje')}`;
         });
         const j = await r.json().catch(() => ({}));
         sent = r.ok && String(j.success) === 'true';
-      } catch (_) { sent = false; }
+        if (!sent) console.warn('[WIBRA form]', r.status, j.message || j);
+      } catch (err) { sent = false; console.warn('[WIBRA form]', err); }
       btn.removeAttribute('aria-busy'); lbl.textContent = old;
       if (sent) {
         p.textContent = t('sentMail');

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Sitio web de un estudio boutique de diseño web y diseño gráfico, con portfolio de marcas y un formulario para que las marcas cuenten su proyecto. Estética editorial con violeta, crema y un orbe de gradiente con grano, tipografía serif itálica grande. Landing page de agencia creativa, portfolio de diseño.">
 
 <meta name="description" content="WIBRA es un estudio boutique de diseño web y diseño gráfico. Creamos marcas, sitios y piezas que se sienten.">
-<meta property="og:title" content="WIBRA STUDIO — Diseño que vibra">
+<meta property="og:title" content="WIBRA STUDIO — Design that vibrates">
 <meta property="og:description" content="Estudio boutique de diseño web y diseño gráfico.">
 <meta name="theme-color" content="#5B3590">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -91,8 +91,10 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .hero-top .wrap{display:flex;justify-content:space-between;gap:24px;color:var(--muted)}
 .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(3.1rem,9.4vw,10.5rem);line-height:.9;letter-spacing:-.025em;max-width:13ch}
 .hero h1 em{color:var(--violet)}
-.line{display:block;overflow:hidden;padding-bottom:.18em;margin-bottom:-.12em}
-.line > span{display:inline-block;transform:translateY(130%);animation:rise 1.1s var(--ease) forwards}
+.line{display:block;overflow:hidden;padding:0 .08em .28em;margin:0 -.08em -.22em}
+/* terminada la entrada, nada recorta las letras */
+.line.done{overflow:visible}
+.line > span{display:inline-block;transform:translateY(140%);animation:rise 1.1s var(--ease) forwards}
 .line:nth-child(2) > span{animation-delay:.12s}
 .line:nth-child(3) > span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
@@ -354,9 +356,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     <div class="orb-stage" aria-hidden="true"><div class="orb" id="orb"></div><div class="orb two"></div></div>
     <div class="wrap">
       <h1>
-        <span class="line"><span data-en="Design that">Diseño que</span></span>
-        <span class="line"><span data-en="makes brands">hace vibrar</span></span>
-        <span class="line"><span data-en="&lt;em&gt;vibrate.&lt;/em&gt;"><em>tu marca.</em></span></span>
+        <span class="line"><span>Design that</span></span>
+        <span class="line"><span>makes brands</span></span>
+        <span class="line"><span><em>vibrate.</em></span></span>
       </h1>
       <div class="hero-bottom fade-in">
         <p data-en="&lt;strong&gt;We design websites and visual identities&lt;/strong&gt; for brands that don't want to look like everyone else. Less template, more character."><strong>Diseñamos sitios web e identidades visuales</strong> para marcas que no quieren verse como todas. Menos plantilla, más carácter.</p>
@@ -425,7 +427,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
           <button class="cc-item" type="button" data-title="Altos de Gibraltar" aria-label="Altos de Gibraltar, ver proyecto" data-en-aria-label="Altos de Gibraltar, view project" data-cursor><span class="cc-clip"><span class="cover c6"><span class="cover-in"></span><span class="name">Altos de<br><em>Gibraltar</em></span></span></span></button>
           <button class="cc-item" type="button" data-title="Odyssey" aria-label="Odyssey, ver proyecto" data-en-aria-label="Odyssey, view project" data-cursor><span class="cc-clip"><span class="cover c7"><span class="cover-in"><span class="orbit"></span></span><span class="name"><em>Odyssey</em></span></span></span></button>
         </div>
-        <h2 class="cc-head" id="cc-head"><span data-en="Selected work">Trabajos elegidos</span></h2>
+        <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
         <button class="cc-back" type="button" id="cc-back" hidden><span aria-hidden="true">←</span> <span data-en="Back">Volver</span></button>
         <div class="cc-title-wrap" aria-live="polite"><p class="cc-title" id="cc-title"></p></div>
       </div>
@@ -436,7 +438,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   <section class="process" id="proceso">
     <div class="wrap">
       <div class="sec-head">
-        <h2 data-en="How we&lt;br&gt;&lt;em&gt;work&lt;/em&gt;">Cómo<br><em>trabajamos</em></h2>
+        <h2>How we<br><em>work</em></h2>
         <p data-en="A simple, close process. You talk to the people who design, from start to finish.">Un proceso simple y cercano. Hablás con quienes diseñan, de principio a fin.</p>
       </div>
       <div class="steps">
@@ -525,7 +527,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 
 <footer>
   <div class="wrap">
-    <p class="big" data-en="Feel the&lt;br&gt;&lt;em&gt;vibe.&lt;/em&gt;">Sentí la<br><em>vibra.</em></p>
+    <p class="big">Feel the<br><em>vibe.</em></p>
     <div class="foot-row">
       <span data-en="© 2026 WIBRA STUDIO — Web and graphic design">© 2026 WIBRA STUDIO — Diseño web y gráfico</span>
       <nav aria-label="Contacto" data-en-aria-label="Contact">
@@ -546,7 +548,7 @@ window.wibraI18n = (() => {
     es: {
       title: 'WIBRA STUDIO — Diseño web y gráfico',
       desc: 'WIBRA es un estudio boutique de diseño web y diseño gráfico. Creamos marcas, sitios y piezas que se sienten.',
-      ogTitle: 'WIBRA STUDIO — Diseño que vibra',
+      ogTitle: 'WIBRA STUDIO — Design that vibrates',
       ogDesc: 'Estudio boutique de diseño web y diseño gráfico.',
       errName: 'Decinos tu nombre.', errBrand: '¿Cómo se llama tu marca?',
       errMail: 'Necesitamos un email válido para responderte.', errMsg: 'Contanos un poco del proyecto.',
@@ -622,6 +624,12 @@ window.wibraI18n = (() => {
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* titular: al terminar la entrada se saca la máscara para que no corte la g ni la itálica */
+  document.querySelectorAll(".line").forEach(l => {
+    const done = () => l.classList.add("done");
+    if (reduce) done(); else l.firstElementChild.addEventListener("animationend", done, {once: true});
+  });
 
   /* pausar animaciones de secciones que no se ven */
   let heroOn = true;

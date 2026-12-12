@@ -351,6 +351,8 @@ fieldset{border:0;margin-bottom:26px}
 .chip input:checked + span{background:var(--cream);color:var(--violet);border-color:var(--cream)}
 .chip input:focus-visible + span{outline:2px solid var(--yellow);outline-offset:3px}
 .chip span:active{transform:scale(.96)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.btn[aria-busy="true"]{opacity:.6;pointer-events:none}
 .send{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:8px}
 .send small{color:rgba(247,242,241,.6);font-size:.8rem;flex-basis:100%;margin-top:6px}
 .ok{display:none;margin-top:18px;padding:16px 20px;border-radius:12px;background:rgba(245,200,66,.14);border:1px solid rgba(245,200,66,.4);color:var(--cream)}
@@ -838,6 +840,7 @@ footer{background:var(--night);border-top:1px solid var(--line)}
             <label class="chip"><input type="checkbox" name="servicio" value="Landing Page" data-en-value="Landing Page"><span data-en="Landing Page">Landing Page</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Diseño Gráfico" data-en-value="Graphic Design"><span data-en="Graphic Design">Diseño Gráfico</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Piezas para Redes" data-en-value="Social Media Content"><span data-en="Social Media Content">Piezas para Redes</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Ilustración" data-en-value="Illustration"><span data-en="Illustration">Ilustración</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Otro" data-en-value="Other"><span data-en="Other">Otro</span></label>
           </div>
         </fieldset>
@@ -860,8 +863,9 @@ footer{background:var(--night);border-top:1px solid var(--line)}
         <div class="send">
           <button type="submit" class="btn yellow" data-via="mail"><span data-en="Send by Email">Enviar por mail</span> <span class="arr" aria-hidden="true">→</span></button>
           <button type="submit" class="btn ghost" data-via="wa"><span data-en="Send via WhatsApp">Enviar por WhatsApp</span> <span class="arr" aria-hidden="true">→</span></button>
-          <small data-en="We put the message together, ready to send by email or WhatsApp.">Te armamos el mensaje listo para enviarlo por mail o WhatsApp.</small>
+          <small data-en="Email goes straight to our inbox. WhatsApp opens with your message ready.">El mail nos llega directo. WhatsApp se abre con tu mensaje listo.</small>
         </div>
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="ok" id="ok" role="status" aria-live="polite"></div>
       </form>
     </div>
@@ -911,7 +915,9 @@ window.wibraI18n = (() => {
       subject: 'Nuevo proyecto — ',
       readyWa: 'Tu mensaje está listo. Abrilo en WhatsApp y tocá enviar (+54 9 11 3809-0159).',
       readyMail: 'Tu mensaje está listo. Abrilo en tu mail y tocá enviar (wibrastudio@gmail.com).',
-      openWa: 'Abrir WhatsApp →', openMail: 'Abrir mail →', copy: 'Copiar mensaje', copied: 'Copiado', copyFail: 'No se pudo copiar'
+      openWa: 'Abrir WhatsApp →', openMail: 'Abrir mail →', copy: 'Copiar mensaje', copied: 'Copiado', copyFail: 'No se pudo copiar',
+      sending: 'Enviando…', sentMail: '¡Listo! Recibimos tu mensaje. Te respondemos a tu mail muy pronto.',
+      sendFail: 'No pudimos enviarlo desde acá. Mandalo desde tu mail con este botón:'
     },
     en: {
       title: 'WIBRA STUDIO — Web and graphic design',
@@ -924,7 +930,9 @@ window.wibraI18n = (() => {
       subject: 'New project — ',
       readyWa: 'Your message is ready. Open it in WhatsApp and tap send (+54 9 11 3809-0159).',
       readyMail: 'Your message is ready. Open it in your email and hit send (wibrastudio@gmail.com).',
-      openWa: 'Open WhatsApp →', openMail: 'Open Email →', copy: 'Copy message', copied: 'Copied', copyFail: 'Could not copy'
+      openWa: 'Open WhatsApp →', openMail: 'Open Email →', copy: 'Copy message', copied: 'Copied', copyFail: 'Could not copy',
+      sending: 'Sending…', sentMail: 'Done! We got your message. We will reply to your email soon.',
+      sendFail: 'We could not send it from here. Send it from your email with this button:'
     }
   };
   const textEls = [...document.querySelectorAll('[data-en]')];
@@ -1101,8 +1109,9 @@ window.wibraI18n = (() => {
     req.forEach(([, er, key]) => { const e = document.getElementById(er); if (e.textContent) e.textContent = t(key); });
     ok.innerHTML = ''; ok.classList.remove('show');
   });
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (form.elements._honey.value) return;
     let first = null;
     req.forEach(([f,er,msg]) => {
       const el = document.getElementById(f);
@@ -1131,6 +1140,36 @@ ${d.get('mensaje')}`;
     ok.innerHTML = '';
     const p = document.createElement('p');
     p.textContent = via === 'wa' ? t('readyWa') : t('readyMail');
+    if (via === 'mail') {
+      // envío directo a wibrastudio@gmail.com (FormSubmit)
+      const btn = form.querySelector('[data-via="mail"]'), lbl = btn.firstElementChild, old = lbl.textContent;
+      btn.setAttribute('aria-busy', 'true'); lbl.textContent = t('sending');
+      let sent = false;
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/wibrastudio@gmail.com', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+          body: JSON.stringify({
+            _subject: 'Nuevo proyecto — ' + d.get('marca') + ' (' + d.get('nombre') + ')',
+            _template: 'table', _captcha: 'false', _replyto: d.get('email'),
+            Nombre: d.get('nombre'), Marca: d.get('marca'), Email: d.get('email'),
+            'Web / IG': d.get('web') || '—', Servicios: serv, Plazo: d.get('plazo') || '—',
+            Mensaje: d.get('mensaje'), Idioma: i18n.lang === 'en' ? 'English' : 'Español'
+          })
+        });
+        const j = await r.json().catch(() => ({}));
+        sent = r.ok && String(j.success) === 'true';
+      } catch (_) { sent = false; }
+      btn.removeAttribute('aria-busy'); lbl.textContent = old;
+      if (sent) {
+        p.textContent = t('sentMail');
+        ok.append(p); ok.classList.add('show');
+        form.reset();
+        ok.setAttribute('tabindex', '-1'); ok.focus();
+        return;
+      }
+      p.textContent = t('sendFail');
+    }
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px';
     const a = document.createElement('a');

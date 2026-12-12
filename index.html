@@ -234,34 +234,6 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .step::before{content:"";position:absolute;top:-1px;left:0;height:3px;width:0;background:var(--violet);transition:width .8s var(--ease)}
 .step + .step::before{left:0}
 .step:hover::before{width:100%}
-
-/* ---------- WE ARE WIBRA ---------- */
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.energy{position:relative;background:var(--night);color:var(--cream);overflow:hidden;isolation:isolate;text-align:center;padding:clamp(110px,18vh,200px) 0}
-.energy::before{content:"";position:absolute;left:-10%;right:-10%;top:15%;bottom:-35%;z-index:-2;background:radial-gradient(closest-side,rgba(184,115,181,.32),rgba(91,53,144,.18) 55%,transparent)}
-.energy-waves{position:absolute;left:0;right:0;top:50%;height:clamp(90px,16vw,220px);transform:translateY(-50%);z-index:-1;overflow:hidden;opacity:.5}
-.wv{position:absolute;left:0;top:0;width:200%;height:100%;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;will-change:transform;animation:wave 7s linear infinite}
-.wv path{vector-effect:non-scaling-stroke}
-.wv-1{stroke:var(--yellow)}
-.wv-2{stroke:var(--pink);top:14%;height:72%;animation-duration:11s;animation-direction:reverse}
-@keyframes wave{to{transform:translate3d(-50%,0,0)}}
-.en-l{display:block;overflow:hidden;padding:0 .1em .14em;margin:0 0 -.14em}
-.en-l > span{display:inline-block;transform:translateY(115%);transition:transform 1.2s var(--ease)}
-.energy.in .en-l > span{transform:none}
-.energy.in .en-word > span{transition-delay:.12s}
-.energy.in .en-3 > span{transition-delay:.26s}
-.en-1,.en-3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.6vw,5.8rem);line-height:1;letter-spacing:-.02em}
-.en-3 em{font-style:italic;color:var(--yellow)}
-.en-word{white-space:nowrap;font-family:var(--sans);font-weight:600;font-size:clamp(5rem,23vw,23rem);line-height:.9;letter-spacing:-.05em}
-.en-word b{display:inline-block;font-weight:600;color:transparent;-webkit-background-clip:text;background-clip:text;
-  background-image:linear-gradient(100deg,var(--yellow) 0%,var(--pink) 30%,#8f5fd0 55%,var(--pink) 75%,var(--yellow) 100%);background-size:300% 100%;
-  animation:vib 2.4s ease-in-out infinite,sheen 7s linear infinite;animation-delay:calc(var(--i) * -.22s),calc(var(--i) * -.5s)}
-.en-word i{font-family:var(--serif);font-style:normal;font-weight:400;color:var(--yellow);font-size:.45em;letter-spacing:0}
-/* al pasar el mouse la palabra se energiza */
-.en-word:hover b{animation-duration:.42s,7s}
-@keyframes vib{0%,100%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(0,-.035em,0) rotate(-1.2deg)}75%{transform:translate3d(0,.02em,0) rotate(.9deg)}}
-@keyframes sheen{to{background-position:300% 0}}
-.is-off .wv,.is-off .en-word b{animation-play-state:paused}
 /* ---------- CONTACT ---------- */
 .contact{background:var(--violet);color:var(--cream);padding:clamp(110px,16vh,180px) 0;position:relative;overflow:hidden;isolation:isolate}
 .contact .orb{opacity:.55;top:-30%;right:-30%;width:min(80vw,1000px)}
@@ -328,7 +300,6 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   .hero-bottom{grid-template-columns:1fr}
   .hero-top .wrap{flex-direction:column;gap:4px}
   .hero-top .wrap span{white-space:nowrap}
-  .en-word{font-size:26vw}
   .hero-bottom .btn{width:100%;justify-content:center}
   .orb{width:130vw;right:-50vw;top:8vh}
   .sec-head{flex-direction:column;align-items:start}
@@ -339,7 +310,6 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   .send .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
-  .en-l > span{transform:none}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .line > span{transform:none}
   .fade-in{opacity:1}
@@ -424,9 +394,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 
   <!-- MARQUEE -->
   <div class="band" aria-hidden="true">
-    <div class="track" data-en="&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;">
-      <span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span>
-      <span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span>
+    <div class="track" data-en="&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;">
+      <span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span>
+      <span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span>
     </div>
   </div>
 
@@ -443,7 +413,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
         </div>
         <div>
           <h3 data-en="&lt;small&gt;02&lt;/small&gt;Graphic design"><small>02</small>Diseño gráfico</h3>
-          <p data-en="Campaigns, print and digital pieces and editorial work, with an art direction of its own for every brand and artist.">Campañas, piezas impresas y digitales y editorial, con una dirección de arte propia para cada marca y artista.</p>
+          <p data-en="Campaigns, print and digital pieces and editorial work, designed with a style of its own for every brand and artist.">Campañas, piezas impresas y digitales y editorial, con un estilo propio para cada marca y artista.</p>
         </div>
         <div>
           <h3 data-en="&lt;small&gt;03&lt;/small&gt;Social media content"><small>03</small>Piezas para redes</h3>
@@ -491,23 +461,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
       </div>
       <div class="steps">
         <div class="step"><span class="label" data-en="Step 01">Paso 01</span><h3 data-en="&lt;em&gt;We listen&lt;/em&gt;"><em>Escuchamos</em></h3><p data-en="We get to know your brand, your audience and what you want to achieve. No endless forms.">Entendemos tu marca, tu público y lo que querés lograr. Sin formularios eternos.</p></div>
-        <div class="step"><span class="label" data-en="Step 02">Paso 02</span><h3 data-en="&lt;em&gt;We design&lt;/em&gt;"><em>Diseñamos</em></h3><p data-en="We create a visual direction of our own and carry it into every piece, reviewing it together with you.">Creamos una dirección visual propia y la llevamos a cada pieza, con revisiones en conjunto.</p></div>
+        <div class="step"><span class="label" data-en="Step 02">Paso 02</span><h3 data-en="&lt;em&gt;We design&lt;/em&gt;"><em>Diseñamos</em></h3><p data-en="We create a visual proposal made for you and carry it into every piece, reviewing it together.">Creamos una propuesta visual a medida y la llevamos a cada pieza, con revisiones en conjunto.</p></div>
         <div class="step"><span class="label" data-en="Step 03">Paso 03</span><h3 data-en="&lt;em&gt;We launch&lt;/em&gt;"><em>Lanzamos</em></h3><p data-en="We hand over everything ready to use: website online and final files for every piece.">Entregamos todo listo para usar: sitio online y archivos finales de cada pieza.</p></div>
       </div>
-    </div>
-  </section>
-
-  <!-- WE ARE WIBRA -->
-  <section class="energy" id="energy">
-    <h2 class="sr">We are WIBRA, we are energy.</h2>
-    <div class="energy-waves" aria-hidden="true">
-      <svg class="wv wv-1" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 C 50 10, 100 10, 150 50 S 250 90, 300 50 S 400 10, 450 50 S 550 90, 600 50 S 700 10, 750 50 S 850 90, 900 50 S 1000 10, 1050 50 S 1150 90, 1200 50"/></svg>
-      <svg class="wv wv-2" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 C 50 10, 100 10, 150 50 S 250 90, 300 50 S 400 10, 450 50 S 550 90, 600 50 S 700 10, 750 50 S 850 90, 900 50 S 1000 10, 1050 50 S 1150 90, 1200 50"/></svg>
-    </div>
-    <div class="wrap energy-inner" aria-hidden="true">
-      <p class="en-l en-1"><span>We are</span></p>
-      <p class="en-l en-word"><span><b style="--i:0">W</b><b style="--i:1">I</b><b style="--i:2">B</b><b style="--i:3">R</b><b style="--i:4">A</b><i>,</i></span></p>
-      <p class="en-l en-3"><span>we are <em>energy.</em></span></p>
     </div>
   </section>
 
@@ -553,10 +509,10 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
         <fieldset>
           <legend class="fs-legend" data-en="What do you need?">¿Qué necesitás?</legend>
           <div class="chips">
-            <label class="chip"><input type="checkbox" name="servicio" value="Sitio web" data-en-value="Website"><span data-en="Website">Sitio web</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Diseño gráfico" data-en-value="Graphic design"><span data-en="Graphic design">Diseño gráfico</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Piezas para redes" data-en-value="Social media content"><span data-en="Social media">Redes</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Dirección de arte" data-en-value="Art direction"><span data-en="Art direction">Dirección de arte</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Sitio Web" data-en-value="Website"><span data-en="Website">Sitio Web</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Landing Page" data-en-value="Landing Page"><span data-en="Landing Page">Landing Page</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Diseño Gráfico" data-en-value="Graphic Design"><span data-en="Graphic Design">Diseño Gráfico</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Piezas para Redes" data-en-value="Social Media Content"><span data-en="Social Media Content">Piezas para Redes</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Otro" data-en-value="Other"><span data-en="Other">Otro</span></label>
           </div>
         </fieldset>
@@ -591,7 +547,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   <div class="wrap">
     <p class="big">Feel the<br><em>vibe.</em></p>
     <div class="foot-row">
-      <span data-en="© 2026 WIBRA STUDIO — Web and graphic design">© 2026 WIBRA STUDIO — Diseño web y gráfico</span>
+      <span>© 2026 WIBRA STUDIO — Graphic &amp; Web Design Studio</span>
       <nav aria-label="Contacto" data-en-aria-label="Contact">
         <a href="mailto:wibrastudio@gmail.com">Mail</a>
         <a href="https://wa.me/5491138090159" target="_blank" rel="noopener">WhatsApp</a>
@@ -699,16 +655,11 @@ window.wibraI18n = (() => {
     e.target.classList.toggle('is-off', !e.isIntersecting);
     if (e.target.classList.contains('hero')) heroOn = e.isIntersecting;
   }), {rootMargin: '100px 0px'});
-  document.querySelectorAll('.hero,.band,.manifesto,#cc-runway,.energy,.contact').forEach(el => offIO.observe(el));
-
-  /* We are WIBRA: entra cuando aparece en pantalla */
-  const energy = document.getElementById('energy');
-  const enIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { energy.classList.add('in'); enIO.disconnect(); } }), {threshold: .3});
-  enIO.observe(energy);
+  document.querySelectorAll('.hero,.band,.manifesto,#cc-runway,.contact').forEach(el => offIO.observe(el));
 
   /* nav: fondo al scrollear + modo oscuro sobre secciones oscuras */
   const nav = document.getElementById('nav');
-  const darkSecs = [...document.querySelectorAll('.manifesto,.energy,.contact,footer')];
+  const darkSecs = [...document.querySelectorAll('.manifesto,.contact,footer')];
   const navUpdate = () => {
     nav.classList.toggle('scrolled', scrollY > 40);
     const y = 38;

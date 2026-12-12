@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -891,8 +891,8 @@ window.wibraI18n = (() => {
     if (b.dataset.lang !== lang) apply(b.dataset.lang, true);
   }));
 
-  let start = 'es';
-  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('wibra-lang') || 'es'; } catch {}
+  let start = 'en';   // inglés por defecto; español desde el menú
+  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('wibra-lang') || 'en'; } catch {}
   if (start === 'en') apply('en', false);
 
   return {

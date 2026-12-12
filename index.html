@@ -460,6 +460,16 @@ em,.it{color:var(--yellow)}
 .words{font-family:var(--sans);font-weight:300;letter-spacing:-.04em;line-height:1.04;font-size:clamp(2.1rem,5.2vw,5.6rem);max-width:19ch}
 .words .w.it{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--yellow)}
 /* servicios como tarjetas de vidrio */
+/* menú sticky que se achica al scrollear */
+.nav .wrap{transition:height .45s var(--ease)}
+.nav .logo{transition:height .45s var(--ease),color .4s var(--ease)}
+.nav .pill{transition:padding .45s var(--ease),background .3s,color .3s,transform .2s}
+.nav.scrolled .wrap{height:58px}
+.nav.scrolled .logo{height:23px}
+.nav.scrolled .pill{padding:7px 16px !important}
+.nav.scrolled{box-shadow:0 1px 0 rgba(241,238,255,.08)}
+/* logo del footer, un poco más chico */
+.logo-slot .logo{height:30px}
 /* menú: todo en mayúsculas y JetBrains Mono */
 .nav ul a,.nav .pill,.nav .lang button,.nav .lang span{font-family:var(--mono);text-transform:uppercase;letter-spacing:.08em;font-size:.74rem;font-weight:400}
 .manifesto-foot{border-top:0;padding-top:0;gap:clamp(14px,1.6vw,22px);grid-template-columns:repeat(4,1fr)}

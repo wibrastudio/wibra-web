@@ -351,7 +351,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   .contact-grid .direct{order:2;margin-top:clamp(36px,6vh,56px)}
 }
 @media (max-width:760px){
-  .nav ul li:not(:last-child):not(.lang-li){display:none}
+  .nav ul li:not(.pill-li):not(.lang-li){display:none}
   .hero-bottom{grid-template-columns:1fr}
   .hero-top .wrap{flex-direction:column;gap:4px}
   .hero-top .wrap span{white-space:nowrap}
@@ -460,7 +460,9 @@ em,.it{color:var(--yellow)}
 .words{font-family:var(--sans);font-weight:300;letter-spacing:-.04em;line-height:1.04;font-size:clamp(2.1rem,5.2vw,5.6rem);max-width:19ch}
 .words .w.it{font-family:var(--serif);font-style:italic;letter-spacing:-.01em;color:var(--yellow)}
 /* servicios como tarjetas de vidrio */
-.manifesto-foot{border-top:0;padding-top:0;gap:clamp(14px,1.6vw,22px)}
+.manifesto-foot{border-top:0;padding-top:0;gap:clamp(14px,1.6vw,22px);grid-template-columns:repeat(4,1fr)}
+@media (max-width:1024px){.manifesto-foot{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.manifesto-foot{grid-template-columns:1fr}}
 .manifesto-foot > div{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,2.4vw,34px);background:linear-gradient(160deg,rgba(91,58,230,.16),rgba(241,238,255,.02) 60%);transition:border-color .4s var(--ease),transform .4s var(--ease)}
 .manifesto-foot > div:hover{border-color:rgba(140,124,245,.45);transform:translateY(-2px)}
 .manifesto-foot h3{font-family:var(--sans);font-weight:400;font-size:clamp(1.5rem,2vw,1.9rem);letter-spacing:-.025em}
@@ -589,14 +591,14 @@ footer{background:var(--night);border-top:1px solid var(--line)}
     <a href="#top" class="brand" aria-label="WIBRA STUDIO, inicio" data-en-aria-label="WIBRA STUDIO, home"><svg class="logo" role="img" aria-hidden="true"><use href="#wibra-logo"/></svg></a>
     <nav aria-label="Principal" data-en-aria-label="Main">
       <ul>
-        <li><a href="#trabajos" data-en="Work">Trabajos</a></li>
-        <li><a href="#estudio" data-en="Studio">Estudio</a></li>
+        <li><a href="#top" data-en="Home">Inicio</a></li>
+        <li><a href="#estudio" data-en="The Studio">El Estudio</a></li>
         <li><a href="#proceso" data-en="Process">Proceso</a></li>
         <li><a href="#equipo" data-en="Team">Equipo</a></li>
+        <li class="pill-li"><a href="#contacto" class="pill"><span data-en="Let's talk">Hablemos</span> <span aria-hidden="true">↗</span></a></li>
         <li class="lang-li"><div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
           <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
         </div></li>
-        <li><a href="#contacto" class="pill"><span data-en="Let's talk">Hablemos</span> <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   </div>
@@ -652,6 +654,10 @@ footer{background:var(--night);border-top:1px solid var(--line)}
         <div>
           <h3 data-en="&lt;small&gt;03&lt;/small&gt;Social Media Content"><small>03</small>Piezas para Redes</h3>
           <p data-en="Posts, carousels and stories designed so your brand looks like itself in every feed.">Posteos, carruseles y stories pensados para que tu marca se vea con estilo propio en cada feed.</p>
+        </div>
+        <div>
+          <h3 data-en="&lt;small&gt;04&lt;/small&gt;Illustration"><small>04</small>Ilustración</h3>
+          <p data-en="Hand-drawn and digital illustration for covers, merch, editorial and brands: characters, worlds and styles of their own that make every piece one of a kind.">Ilustraciones a mano y digitales para portadas, merch, editorial y marcas: personajes, mundos y estilos propios que hacen única cada pieza.</p>
         </div>
       </div>
     </div>

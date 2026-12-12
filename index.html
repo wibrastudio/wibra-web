@@ -344,7 +344,11 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 
 /* ---------- RESPONSIVE ---------- */
 @media (max-width:1024px){
-  .contact-grid{grid-template-columns:1fr}
+  /* apilado: mail, WhatsApp e Instagram pasan abajo del formulario */
+  .contact-grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .contact-grid > div:first-child{display:contents}
+  .contact-grid form{order:1;margin-top:clamp(36px,6vh,56px)}
+  .contact-grid .direct{order:2;margin-top:clamp(36px,6vh,56px)}
 }
 @media (max-width:760px){
   .nav ul li:not(:last-child):not(.lang-li){display:none}

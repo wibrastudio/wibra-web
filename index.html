@@ -472,6 +472,8 @@ em,.it{color:var(--yellow)}
 .work-intro p,.sec-head p{color:var(--muted)}
 .cc-stage{background:var(--night)}
 .cc-head{font-family:var(--sans);font-weight:300;letter-spacing:-.05em}
+/* "Selected work" arriba de los trabajos, en el flujo de la página */
+.work > .cc-head{position:relative;left:auto;right:auto;bottom:auto;mix-blend-mode:normal;color:var(--cream);margin:0 0 clamp(12px,3vh,32px);overflow:hidden}
 .cc-back,.gal-btn{background:rgba(241,238,255,.06);border:1px solid rgba(241,238,255,.22);color:var(--cream)}
 .cc-back:hover,.gal-btn:hover{background:var(--cream);color:var(--night)}
 .cc-back{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
@@ -648,6 +650,7 @@ footer{background:var(--night);border-top:1px solid var(--line)}
     </div>
     <!-- Columnas a contramano: el scroll sube la columna central y baja las de los costados.
          Reemplazar cada .cover-in por la imagen real del proyecto: <img src="work/pioneer.jpg" alt=""> -->
+    <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
     <div class="cc-runway" id="cc-runway">
       <div class="cc-stage" id="cc-stage">
         <div class="cc-col cc-out">
@@ -662,7 +665,6 @@ footer{background:var(--night);border-top:1px solid var(--line)}
           <button class="cc-item" type="button" data-title="Altos de Gibraltar" aria-label="Altos de Gibraltar, ver proyecto" data-en-aria-label="Altos de Gibraltar, view project" data-cursor><span class="cc-clip"><span class="cover c6"><span class="cover-in"></span><span class="name">Altos de<br><em>Gibraltar</em></span></span></span></button>
           <button class="cc-item" type="button" data-title="Odyssey" aria-label="Odyssey, ver proyecto" data-en-aria-label="Odyssey, view project" data-cursor><span class="cc-clip"><span class="cover c7"><span class="cover-in"><span class="orbit"></span></span><span class="name"><em>Odyssey</em></span></span></span></button>
         </div>
-        <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
         <div class="gal-nav" id="gal-nav" hidden>
           <button type="button" class="gal-btn" data-dir="-1" aria-label="Portada anterior" data-en-aria-label="Previous cover"><span aria-hidden="true">←</span></button>
           <span class="gal-count" id="gal-count" aria-live="polite">01 / 08</span>

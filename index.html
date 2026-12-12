@@ -137,10 +137,10 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 /* fuera de pantalla no se anima nada */
 .is-off .orb,.is-off .track,.is-off .orbit{animation-play-state:paused}
 .band:hover .track{animation-play-state:paused}
-.track span{font-family:var(--serif);font-size:clamp(2rem,4.4vw,4.2rem);line-height:1;padding-inline:.5em;white-space:nowrap;display:flex;align-items:center;gap:1em}
-.track span i{font-style:italic}
-.track span::after{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--yellow);display:inline-block}
-.track span:nth-child(3n)::after{background:var(--pink)}
+.track span{font-family:var(--serif);font-size:clamp(2rem,4.4vw,4.2rem);line-height:1;padding-inline:.5em;white-space:nowrap}
+/* punto separador: separado del texto con margen, sin tocar los espacios entre palabras */
+.track span::after{content:"";width:.32em;height:.32em;border-radius:50%;background:var(--yellow);display:inline-block;vertical-align:middle;margin-left:1em}
+.track span:nth-child(2n)::after{background:var(--pink)}
 @keyframes marquee{to{transform:translateX(-50%)}}
 
 /* ---------- MANIFESTO ---------- */
@@ -297,7 +297,6 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 }
 @media (max-width:760px){
   .nav ul li:not(:last-child):not(.lang-li){display:none}
-  .hero-top .wrap span:nth-child(2){display:none}
   .hero-bottom{grid-template-columns:1fr}
   .hero-bottom .btn{width:100%;justify-content:center}
   .orb{width:130vw;right:-50vw;top:8vh}
@@ -386,7 +385,6 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     <div class="hero-top">
       <div class="wrap label fade-in">
         <span data-en="Boutique design studio">Estudio boutique de diseño</span>
-        <span data-en="Web — Graphic — Identity">Web — Gráfica — Identidad</span>
         <span data-en="Est. Argentina">Desde Argentina</span>
       </div>
     </div>
@@ -394,9 +392,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 
   <!-- MARQUEE -->
   <div class="band" aria-hidden="true">
-    <div class="track" data-en="&lt;span&gt;Web &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Visual identity&lt;/span&gt;&lt;span&gt;Graphic &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Social media content&lt;/span&gt;&lt;span&gt;Art &lt;i&gt;direction&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Web &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Visual identity&lt;/span&gt;&lt;span&gt;Graphic &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Social media content&lt;/span&gt;&lt;span&gt;Art &lt;i&gt;direction&lt;/i&gt;&lt;/span&gt;">
-      <span>Diseño <i>web</i></span><span>Identidad visual</span><span>Diseño <i>gráfico</i></span><span>Piezas para redes</span><span>Dirección de <i>arte</i></span>
-      <span>Diseño <i>web</i></span><span>Identidad visual</span><span>Diseño <i>gráfico</i></span><span>Piezas para redes</span><span>Dirección de <i>arte</i></span>
+    <div class="track" data-en="&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;&lt;span&gt;Web Design&lt;/span&gt;&lt;span&gt;Graphic Design&lt;/span&gt;&lt;span&gt;Social Media Content&lt;/span&gt;&lt;span&gt;Art Direction&lt;/span&gt;">
+      <span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span>
+      <span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span><span>Diseño Web</span><span>Diseño Gráfico</span><span>Piezas para Redes</span><span>Dirección de Arte</span>
     </div>
   </div>
 

@@ -82,6 +82,18 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 /* orbe sin filter:blur — el degradé ya es suave, se pinta una vez y la GPU solo lo mueve */
 .orb{position:absolute;right:-8vw;top:6vh;width:min(78vw,1000px);aspect-ratio:1;pointer-events:none;animation:morph 16s ease-in-out infinite alternate;will-change:transform}
 .orb::before{content:"";position:absolute;inset:-25%;background:radial-gradient(32% 32% at 39.3% 36.7%, rgba(245,200,66,1) 0%, rgba(245,200,66,.95) 22%, rgba(245,200,66,.78) 42%, rgba(245,200,66,.5) 60%, rgba(245,200,66,.24) 76%, rgba(245,200,66,.08) 90%, rgba(245,200,66,0) 100%),radial-gradient(36% 36% at 63.3% 44.7%, rgba(184,115,181,1) 0%, rgba(184,115,181,.95) 22%, rgba(184,115,181,.78) 42%, rgba(184,115,181,.5) 60%, rgba(184,115,181,.24) 76%, rgba(184,115,181,.08) 90%, rgba(184,115,181,0) 100%),radial-gradient(36% 36% at 44.7% 63.3%, rgba(91,53,144,1) 0%, rgba(91,53,144,.95) 22%, rgba(91,53,144,.78) 42%, rgba(91,53,144,.5) 60%, rgba(91,53,144,.24) 76%, rgba(91,53,144,.08) 90%, rgba(91,53,144,0) 100%),radial-gradient(36% 36% at 56.7% 56.7%, rgba(125,75,184,1) 0%, rgba(125,75,184,.95) 22%, rgba(125,75,184,.78) 42%, rgba(125,75,184,.5) 60%, rgba(125,75,184,.24) 76%, rgba(125,75,184,.08) 90%, rgba(125,75,184,0) 100%)}
+/* hero: cada mancha flota por su cuenta (solo transform, sin repintar) */
+.orb.blobs::before{content:none}
+.orb.blobs i{position:absolute;aspect-ratio:1;border-radius:50%;will-change:transform;animation:drift1 13s ease-in-out infinite alternate}
+.orb.blobs .b-purple{left:6%;top:6%;width:108%;background:radial-gradient(closest-side, rgba(125,75,184,1) 0%, rgba(125,75,184,.95) 22%, rgba(125,75,184,.78) 42%, rgba(125,75,184,.5) 60%, rgba(125,75,184,.24) 76%, rgba(125,75,184,.08) 90%, rgba(125,75,184,0) 100%);animation-name:drift4;animation-duration:21s;animation-delay:-7s}
+.orb.blobs .b-violet{left:-12%;top:16%;width:108%;background:radial-gradient(closest-side, rgba(91,53,144,1) 0%, rgba(91,53,144,.95) 22%, rgba(91,53,144,.78) 42%, rgba(91,53,144,.5) 60%, rgba(91,53,144,.24) 76%, rgba(91,53,144,.08) 90%, rgba(91,53,144,0) 100%);animation-name:drift3;animation-duration:17s;animation-delay:-3s}
+.orb.blobs .b-pink{left:16%;top:-12%;width:108%;background:radial-gradient(closest-side, rgba(184,115,181,1) 0%, rgba(184,115,181,.95) 22%, rgba(184,115,181,.78) 42%, rgba(184,115,181,.5) 60%, rgba(184,115,181,.24) 76%, rgba(184,115,181,.08) 90%, rgba(184,115,181,0) 100%);animation-name:drift2;animation-duration:15s;animation-delay:-9s}
+.orb.blobs .b-yellow{left:-14%;top:-18%;width:96%;background:radial-gradient(closest-side, rgba(245,200,66,1) 0%, rgba(245,200,66,.95) 22%, rgba(245,200,66,.78) 42%, rgba(245,200,66,.5) 60%, rgba(245,200,66,.24) 76%, rgba(245,200,66,.08) 90%, rgba(245,200,66,0) 100%);animation-name:drift1;animation-duration:12s}
+@keyframes drift1{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(7%,-5%,0) scale(1.08)}100%{transform:translate3d(-5%,5%,0) scale(.94)}}
+@keyframes drift2{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-8%,5%,0) scale(.92)}100%{transform:translate3d(4%,-7%,0) scale(1.07)}}
+@keyframes drift3{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(6%,7%,0) scale(1.1)}100%{transform:translate3d(-7%,-3%,0) scale(.95)}}
+@keyframes drift4{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-5%,-7%,0) scale(1.05)}100%{transform:translate3d(7%,4%,0) scale(.93)}}
+.is-off .orb.blobs i{animation-play-state:paused}
 .orb.two{right:auto;left:-20vw;top:auto;bottom:-40vh;width:min(60vw,760px);opacity:.55;animation-duration:22s;animation-direction:alternate-reverse}
 @keyframes morph{
   0%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
@@ -98,6 +110,12 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .line:nth-child(2) > span{animation-delay:.12s}
 .line:nth-child(3) > span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
+/* titular flotando: cada línea con su propio ritmo, arranca después de la entrada */
+.line{animation:float 7s 1.3s ease-in-out infinite alternate}
+.line:nth-child(2){animation-duration:8s;animation-delay:1.9s}
+.line:nth-child(3){animation-duration:6.5s;animation-delay:2.4s}
+@keyframes float{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(.04em,-.07em,0)}100%{transform:translate3d(-.03em,.03em,0)}}
+.is-off .line{animation-play-state:paused}
 .hero-bottom{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-top:clamp(28px,4vh,48px);padding-bottom:clamp(22px,3.4vh,40px);border-top:1px solid var(--line);margin-top:clamp(28px,4vh,48px)}
 .hero-bottom p{max-width:44ch;color:var(--muted);font-size:1.02rem}
 .hero-bottom p strong{color:var(--ink);font-weight:500}
@@ -353,7 +371,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 <main id="main">
   <!-- HERO -->
   <section class="hero" id="top">
-    <div class="orb-stage" aria-hidden="true"><div class="orb" id="orb"></div><div class="orb two"></div></div>
+    <div class="orb-stage" aria-hidden="true"><div class="orb blobs" id="orb"><i class="b-purple"></i><i class="b-violet"></i><i class="b-pink"></i><i class="b-yellow"></i></div><div class="orb two"></div></div>
     <div class="wrap">
       <h1>
         <span class="line"><span>Design that</span></span>
@@ -682,7 +700,8 @@ window.wibraI18n = (() => {
   navUpdate(); if (!reduce) light();
 
   /* cursor y orbe del hero siguen suave al mouse; el loop se duerme cuando todo quedó quieto */
-  const orb = document.getElementById('orb');
+  const orb = document.getElementById("orb");
+  const h1 = document.querySelector(".hero h1");
   const cursor = document.querySelector('.cursor');
   let mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my, ox = 0, oy = 0, ticking = false;
   if (matchMedia('(pointer:fine)').matches && !reduce) {
@@ -691,7 +710,10 @@ window.wibraI18n = (() => {
       cursor.style.transform = `translate3d(${cx}px,${cy}px,0) translate(-50%,-50%)`;
       const tx = (mx / innerWidth - .5) * 60, ty = (my / innerHeight - .5) * 40;
       ox += (tx - ox) * .04; oy += (ty - oy) * .04;
-      if (heroOn) orb.style.translate = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+      if (heroOn) {
+        orb.style.translate = `${ox.toFixed(1)}px ${oy.toFixed(1)}px`;
+        h1.style.translate = `${(-ox * .22).toFixed(1)}px ${(-oy * .22).toFixed(1)}px`;
+      }
       const still = Math.abs(mx - cx) < .2 && Math.abs(my - cy) < .2 && Math.abs(tx - ox) < .1 && Math.abs(ty - oy) < .1;
       if (still) { ticking = false; return; }
       requestAnimationFrame(tick);

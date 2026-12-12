@@ -529,6 +529,19 @@ footer{background:var(--night);border-top:1px solid var(--line)}
 .dock-wa{background:var(--cream)}
 .wa-ico::after{border-color:var(--night)}
 
+/* celular: espacios entre secciones más cortos (antes 110–150px por lado) */
+@media (max-width:760px){
+  .manifesto{padding:84px 0 72px}
+  .manifesto .label{margin-bottom:24px}
+  .manifesto-foot{margin-top:48px}
+  .work{padding-top:24px}
+  .process,.team{padding:72px 0}
+  .contact{padding:80px 0 72px}
+  footer{padding-top:72px}
+  .sec-head{margin-bottom:32px;gap:18px}
+  .step,.step + .step{padding:26px 0}
+  .step h3{margin:20px 0 12px}
+}
 @media (max-width:760px){
   .spark{top:20%;right:8vw}
   .hero h1{font-size:8.3vw}

@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Sitio web de un estudio boutique de diseño web y diseño gráfico, con portfolio de marcas y un formulario para que las marcas cuenten su proyecto. Estética editorial con violeta, crema y un orbe de gradiente con grano, tipografía serif itálica grande. Landing page de agencia creativa, portfolio de diseño.">
 
 <meta name="description" content="WIBRA es un estudio boutique de diseño web y diseño gráfico. Creamos marcas, sitios y piezas que se sienten.">
-<meta property="og:title" content="WIBRA STUDIO — Design that vibrates">
+<meta property="og:title" content="WIBRA STUDIO — Diseño que vibra">
 <meta property="og:description" content="Estudio boutique de diseño web y diseño gráfico.">
 <meta name="theme-color" content="#5B3590">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -61,6 +61,12 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .nav ul a{font-size:.85rem;font-weight:400;position:relative;padding:12px 0}
 .nav ul a:not(.pill)::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .nav ul a:not(.pill):hover::after{transform:scaleX(1);transform-origin:left}
+/* selector de idioma */
+.lang{display:flex;align-items:center;font-size:.78rem;letter-spacing:.08em}
+.lang button{background:none;border:0;color:inherit;font:inherit;padding:0 6px;min-height:44px;min-width:34px;cursor:pointer;opacity:.45;transition:opacity .25s}
+.lang button[aria-pressed="true"]{opacity:1;font-weight:600}
+.lang button:hover{opacity:1}
+.lang span{opacity:.35}
 .pill{display:inline-flex;align-items:center;gap:.6em;border:1px solid currentColor;border-radius:99px;padding:10px 20px !important;transition:background .3s, color .3s, transform .2s}
 .pill:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .pill:active{transform:scale(.97)}
@@ -270,7 +276,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   .contact-grid{grid-template-columns:1fr}
 }
 @media (max-width:760px){
-  .nav ul li:not(:last-child){display:none}
+  .nav ul li:not(:last-child):not(.lang-li){display:none}
   .hero-top .wrap span:last-child{display:none}
   .hero-bottom{grid-template-columns:1fr}
   .hero-bottom .btn{width:100%;justify-content:center}
@@ -321,19 +327,22 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 		c0-7.7-1.1-15.9-3.1-24.4l-14.2-51.3L874,380.5h18.9v2c-7.7,5.6-14.4,11.8-20.1,18.5c-5.6,6.7-9.9,13.2-12.8,19.7
 		c-2.9,6.4-4.3,12.1-4.3,16.9C855.7,441.4,856.7,444.5,858.6,446.8z"/>
 </symbol></svg>
-<a class="skip" href="#main">Saltar al contenido</a>
+<a class="skip" href="#main" data-en="Skip to content">Saltar al contenido</a>
 <div class="grain" aria-hidden="true"></div>
-<div class="cursor" aria-hidden="true"><b>VER</b></div>
+<div class="cursor" aria-hidden="true"><b data-en="VIEW">VER</b></div>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a href="#top" class="brand" aria-label="WIBRA STUDIO, inicio"><svg class="logo" role="img" aria-hidden="true"><use href="#wibra-logo"/></svg></a>
-    <nav aria-label="Principal">
+    <a href="#top" class="brand" aria-label="WIBRA STUDIO, inicio" data-en-aria-label="WIBRA STUDIO, home"><svg class="logo" role="img" aria-hidden="true"><use href="#wibra-logo"/></svg></a>
+    <nav aria-label="Principal" data-en-aria-label="Main">
       <ul>
-        <li><a href="#trabajos">Trabajos</a></li>
-        <li><a href="#estudio">Estudio</a></li>
-        <li><a href="#proceso">Proceso</a></li>
-        <li><a href="#contacto" class="pill">Hablemos <span aria-hidden="true">↗</span></a></li>
+        <li><a href="#trabajos" data-en="Work">Trabajos</a></li>
+        <li><a href="#estudio" data-en="Studio">Estudio</a></li>
+        <li><a href="#proceso" data-en="Process">Proceso</a></li>
+        <li class="lang-li"><div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
+          <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
+        </div></li>
+        <li><a href="#contacto" class="pill"><span data-en="Let's talk">Hablemos</span> <span aria-hidden="true">↗</span></a></li>
       </ul>
     </nav>
   </div>
@@ -345,27 +354,27 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     <div class="orb-stage" aria-hidden="true"><div class="orb" id="orb"></div><div class="orb two"></div></div>
     <div class="hero-top">
       <div class="wrap label fade-in">
-        <span>Estudio boutique de diseño</span>
-        <span>Web — Gráfica — Identidad</span>
-        <span>Est. Argentina</span>
+        <span data-en="Boutique design studio">Estudio boutique de diseño</span>
+        <span data-en="Web — Graphic — Identity">Web — Gráfica — Identidad</span>
+        <span data-en="Est. Argentina">Desde Argentina</span>
       </div>
     </div>
     <div class="wrap">
       <h1>
-        <span class="line"><span>Design that</span></span>
-        <span class="line"><span>makes brands</span></span>
-        <span class="line"><span><em>vibrate.</em></span></span>
+        <span class="line"><span data-en="Design that">Diseño que</span></span>
+        <span class="line"><span data-en="makes brands">hace vibrar</span></span>
+        <span class="line"><span data-en="&lt;em&gt;vibrate.&lt;/em&gt;"><em>tu marca.</em></span></span>
       </h1>
       <div class="hero-bottom fade-in">
-        <p><strong>Diseñamos sitios web e identidades visuales</strong> para marcas que no quieren verse como todas. Menos plantilla, más carácter.</p>
-        <a href="#contacto" class="btn">Contanos de tu marca <span class="arr" aria-hidden="true">→</span></a>
+        <p data-en="&lt;strong&gt;We design websites and visual identities&lt;/strong&gt; for brands that don't want to look like everyone else. Less template, more character."><strong>Diseñamos sitios web e identidades visuales</strong> para marcas que no quieren verse como todas. Menos plantilla, más carácter.</p>
+        <a href="#contacto" class="btn"><span data-en="Tell us about your brand">Contanos de tu marca</span> <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <!-- MARQUEE -->
   <div class="band" aria-hidden="true">
-    <div class="track">
+    <div class="track" data-en="&lt;span&gt;Web &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Visual identity&lt;/span&gt;&lt;span&gt;Graphic &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Social media content&lt;/span&gt;&lt;span&gt;Art &lt;i&gt;direction&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Web &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Visual identity&lt;/span&gt;&lt;span&gt;Graphic &lt;i&gt;design&lt;/i&gt;&lt;/span&gt;&lt;span&gt;Social media content&lt;/span&gt;&lt;span&gt;Art &lt;i&gt;direction&lt;/i&gt;&lt;/span&gt;">
       <span>Diseño <i>web</i></span><span>Identidad visual</span><span>Diseño <i>gráfico</i></span><span>Piezas para redes</span><span>Dirección de <i>arte</i></span>
       <span>Diseño <i>web</i></span><span>Identidad visual</span><span>Diseño <i>gráfico</i></span><span>Piezas para redes</span><span>Dirección de <i>arte</i></span>
     </div>
@@ -375,20 +384,20 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   <section class="manifesto" id="estudio">
     <div class="orb" aria-hidden="true"></div>
     <div class="wrap">
-      <span class="label">— El estudio</span>
-      <h2 class="words" id="words">No hacemos plantillas. Hacemos marcas que se *sienten,* sitios que se *recuerdan* y piezas que hacen *vibrar* a quien las mira.</h2>
+      <span class="label" data-en="— The studio">— El estudio</span>
+      <h2 class="words" id="words" data-en="We don't do templates. We make brands people *feel,* websites people *remember* and work that makes people *vibrate.*">No hacemos plantillas. Hacemos marcas que se *sienten,* sitios que se *recuerdan* y piezas que hacen *vibrar* a quien las mira.</h2>
       <div class="manifesto-foot">
         <div>
-          <h3><small>01</small>Diseño web</h3>
-          <p>Sitios a medida, rápidos y cuidados hasta el último detalle. Pensados para que tu marca se luzca y la gente te escriba.</p>
+          <h3 data-en="&lt;small&gt;01&lt;/small&gt;Web design"><small>01</small>Diseño web</h3>
+          <p data-en="Custom websites, fast and polished down to the last detail. Built to make your brand shine and get people writing to you.">Sitios a medida, rápidos y cuidados hasta el último detalle. Pensados para que tu marca se luzca y la gente te escriba.</p>
         </div>
         <div>
-          <h3><small>02</small>Identidad visual</h3>
-          <p>Logo, paleta, tipografía y un sistema que funciona en todos lados: del packaging a la pantalla.</p>
+          <h3 data-en="&lt;small&gt;02&lt;/small&gt;Visual identity"><small>02</small>Identidad visual</h3>
+          <p data-en="Logo, palette, typography and a system that works everywhere: from packaging to screen.">Logo, paleta, tipografía y un sistema que funciona en todos lados: del packaging a la pantalla.</p>
         </div>
         <div>
-          <h3><small>03</small>Diseño gráfico</h3>
-          <p>Piezas para redes, campañas, editorial y todo lo que tu marca necesite comunicar con estilo propio.</p>
+          <h3 data-en="&lt;small&gt;03&lt;/small&gt;Graphic design"><small>03</small>Diseño gráfico</h3>
+          <p data-en="Social media content, campaigns, editorial and everything your brand needs to say in a style of its own.">Piezas para redes, campañas, editorial y todo lo que tu marca necesite comunicar con estilo propio.</p>
         </div>
       </div>
     </div>
@@ -397,27 +406,27 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   <!-- PORTFOLIO -->
   <section class="work" id="trabajos">
     <div class="wrap work-intro">
-      <p>Algunas de las marcas que confiaron en nosotros. Cada proyecto, una identidad distinta.</p>
+      <p data-en="Some of the brands that trusted us. Every project, a different identity.">Algunas de las marcas que confiaron en nosotros. Cada proyecto, una identidad distinta.</p>
     </div>
     <!-- Columnas a contramano: el scroll sube la columna central y baja las de los costados.
          Reemplazar cada .cover-in por la imagen real del proyecto: <img src="work/pioneer.jpg" alt=""> -->
     <div class="cc-runway" id="cc-runway">
       <div class="cc-stage" id="cc-stage">
         <div class="cc-col cc-out">
-          <button class="cc-item" type="button" data-title="Pioneer" aria-label="Pioneer, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c1"><span class="cover-in"></span><span class="name">Pioneer</span></span></span></button>
-          <button class="cc-item" type="button" data-title="ADRA" aria-label="ADRA, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c2"><span class="cover-in"></span><span class="name">ADRA</span></span></span></button>
+          <button class="cc-item" type="button" data-title="Pioneer" aria-label="Pioneer, ver proyecto" data-en-aria-label="Pioneer, view project" data-cursor><span class="cc-clip"><span class="cover c1"><span class="cover-in"></span><span class="name">Pioneer</span></span></span></button>
+          <button class="cc-item" type="button" data-title="ADRA" aria-label="ADRA, ver proyecto" data-en-aria-label="ADRA, view project" data-cursor><span class="cc-clip"><span class="cover c2"><span class="cover-in"></span><span class="name">ADRA</span></span></span></button>
         </div>
         <div class="cc-col cc-mid">
-          <button class="cc-item" type="button" data-title="Dandy Driver" aria-label="Dandy Driver, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c3"><span class="cover-in"></span><span class="name">Dandy<br><em>Driver</em></span></span></span></button>
-          <button class="cc-item" type="button" data-title="Amancay" aria-label="Amancay, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c4"><span class="cover-in"></span><span class="name"><em>Amancay</em></span></span></span></button>
-          <button class="cc-item" type="button" data-title="Miami Home Ideas" aria-label="Miami Home Ideas, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c5"><span class="cover-in"></span><span class="name">Miami<br>Home <em>Ideas</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Dandy Driver" aria-label="Dandy Driver, ver proyecto" data-en-aria-label="Dandy Driver, view project" data-cursor><span class="cc-clip"><span class="cover c3"><span class="cover-in"></span><span class="name">Dandy<br><em>Driver</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Amancay" aria-label="Amancay, ver proyecto" data-en-aria-label="Amancay, view project" data-cursor><span class="cc-clip"><span class="cover c4"><span class="cover-in"></span><span class="name"><em>Amancay</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Miami Home Ideas" aria-label="Miami Home Ideas, ver proyecto" data-en-aria-label="Miami Home Ideas, view project" data-cursor><span class="cc-clip"><span class="cover c5"><span class="cover-in"></span><span class="name">Miami<br>Home <em>Ideas</em></span></span></span></button>
         </div>
         <div class="cc-col cc-out">
-          <button class="cc-item" type="button" data-title="Altos de Gibraltar" aria-label="Altos de Gibraltar, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c6"><span class="cover-in"></span><span class="name">Altos de<br><em>Gibraltar</em></span></span></span></button>
-          <button class="cc-item" type="button" data-title="Odyssey" aria-label="Odyssey, ver proyecto" data-cursor><span class="cc-clip"><span class="cover c7"><span class="cover-in"><span class="orbit"></span></span><span class="name"><em>Odyssey</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Altos de Gibraltar" aria-label="Altos de Gibraltar, ver proyecto" data-en-aria-label="Altos de Gibraltar, view project" data-cursor><span class="cc-clip"><span class="cover c6"><span class="cover-in"></span><span class="name">Altos de<br><em>Gibraltar</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Odyssey" aria-label="Odyssey, ver proyecto" data-en-aria-label="Odyssey, view project" data-cursor><span class="cc-clip"><span class="cover c7"><span class="cover-in"><span class="orbit"></span></span><span class="name"><em>Odyssey</em></span></span></span></button>
         </div>
-        <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
-        <button class="cc-back" type="button" id="cc-back" hidden><span aria-hidden="true">←</span> Volver</button>
+        <h2 class="cc-head" id="cc-head"><span data-en="Selected work">Trabajos elegidos</span></h2>
+        <button class="cc-back" type="button" id="cc-back" hidden><span aria-hidden="true">←</span> <span data-en="Back">Volver</span></button>
         <div class="cc-title-wrap" aria-live="polite"><p class="cc-title" id="cc-title"></p></div>
       </div>
     </div>
@@ -427,13 +436,13 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   <section class="process" id="proceso">
     <div class="wrap">
       <div class="sec-head">
-        <h2>How we<br><em>work</em></h2>
-        <p>Un proceso simple y cercano. Hablás con quienes diseñan, de principio a fin.</p>
+        <h2 data-en="How we&lt;br&gt;&lt;em&gt;work&lt;/em&gt;">Cómo<br><em>trabajamos</em></h2>
+        <p data-en="A simple, close process. You talk to the people who design, from start to finish.">Un proceso simple y cercano. Hablás con quienes diseñan, de principio a fin.</p>
       </div>
       <div class="steps">
-        <div class="step"><span class="label">Paso 01</span><h3><em>Escuchamos</em></h3><p>Entendemos tu marca, tu público y lo que querés lograr. Sin formularios eternos.</p></div>
-        <div class="step"><span class="label">Paso 02</span><h3><em>Diseñamos</em></h3><p>Creamos una dirección visual propia y la llevamos a cada pieza, con revisiones en conjunto.</p></div>
-        <div class="step"><span class="label">Paso 03</span><h3><em>Lanzamos</em></h3><p>Entregamos todo listo para usar: sitio online, archivos finales y guía de marca.</p></div>
+        <div class="step"><span class="label" data-en="Step 01">Paso 01</span><h3 data-en="&lt;em&gt;We listen&lt;/em&gt;"><em>Escuchamos</em></h3><p data-en="We get to know your brand, your audience and what you want to achieve. No endless forms.">Entendemos tu marca, tu público y lo que querés lograr. Sin formularios eternos.</p></div>
+        <div class="step"><span class="label" data-en="Step 02">Paso 02</span><h3 data-en="&lt;em&gt;We design&lt;/em&gt;"><em>Diseñamos</em></h3><p data-en="We create a visual direction of our own and carry it into every piece, reviewing it together with you.">Creamos una dirección visual propia y la llevamos a cada pieza, con revisiones en conjunto.</p></div>
+        <div class="step"><span class="label" data-en="Step 03">Paso 03</span><h3 data-en="&lt;em&gt;We launch&lt;/em&gt;"><em>Lanzamos</em></h3><p data-en="We hand over everything ready to use: website online, final files and brand guide.">Entregamos todo listo para usar: sitio online, archivos finales y guía de marca.</p></div>
       </div>
     </div>
   </section>
@@ -443,9 +452,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     <div class="orb" aria-hidden="true"></div>
     <div class="wrap contact-grid">
       <div>
-        <span class="label" style="color:var(--yellow)">— Contacto</span>
-        <h2 style="margin-top:24px">Let's make<br>something<br><em>bold.</em></h2>
-        <p class="intro">Contanos de tu marca y qué tenés en mente. Te respondemos en menos de 48 horas hábiles.</p>
+        <span class="label" style="color:var(--yellow)" data-en="— Contact">— Contacto</span>
+        <h2 style="margin-top:24px" data-en="Let's make&lt;br&gt;something&lt;br&gt;&lt;em&gt;bold.&lt;/em&gt;">Hagamos<br>algo que<br>se <em>note.</em></h2>
+        <p class="intro" data-en="Tell us about your brand and what you have in mind. We reply within 48 business hours.">Contanos de tu marca y qué tenés en mente. Te respondemos en menos de 48 horas hábiles.</p>
         <div class="direct">
           <a href="mailto:wibrastudio@gmail.com"><span>wibrastudio@gmail.com</span><span>Mail ↗</span></a>
           <a href="https://wa.me/5491138090159" target="_blank" rel="noopener"><span>+54 9 11 3809-0159</span><span>WhatsApp ↗</span></a>
@@ -456,57 +465,57 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
       <form id="brief" novalidate>
         <div class="row">
           <div class="field">
-            <label for="f-name">Tu nombre</label>
-            <input id="f-name" name="nombre" autocomplete="name" placeholder="Cómo te llamás" required>
+            <label for="f-name" data-en="Your name">Tu nombre</label>
+            <input id="f-name" name="nombre" autocomplete="name" placeholder="Cómo te llamás" data-en-placeholder="What should we call you" required>
             <span class="err" id="e-name"></span>
           </div>
           <div class="field">
-            <label for="f-brand">Marca</label>
-            <input id="f-brand" name="marca" autocomplete="organization" placeholder="Nombre de tu marca" required>
+            <label for="f-brand" data-en="Brand">Marca</label>
+            <input id="f-brand" name="marca" autocomplete="organization" placeholder="Nombre de tu marca" data-en-placeholder="Your brand's name" required>
             <span class="err" id="e-brand"></span>
           </div>
           <div class="field">
-            <label for="f-mail">Email</label>
-            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="hola@tumarca.com" required>
+            <label for="f-mail" data-en="Email">Email</label>
+            <input id="f-mail" name="email" type="email" autocomplete="email" placeholder="hola@tumarca.com" data-en-placeholder="hello@yourbrand.com" required>
             <span class="err" id="e-mail"></span>
           </div>
           <div class="field">
-            <label for="f-web">Web o Instagram <span style="opacity:.6">(opcional)</span></label>
-            <input id="f-web" name="web" placeholder="@tumarca">
+            <label for="f-web" data-en="Website or Instagram &lt;span style=&quot;opacity:.6&quot;&gt;(optional)&lt;/span&gt;">Web o Instagram <span style="opacity:.6">(opcional)</span></label>
+            <input id="f-web" name="web" placeholder="@tumarca" data-en-placeholder="@yourbrand">
             <span class="err"></span>
           </div>
         </div>
 
         <fieldset>
-          <legend class="fs-legend">¿Qué necesitás?</legend>
+          <legend class="fs-legend" data-en="What do you need?">¿Qué necesitás?</legend>
           <div class="chips">
-            <label class="chip"><input type="checkbox" name="servicio" value="Sitio web"><span>Sitio web</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Identidad visual"><span>Identidad visual</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Diseño gráfico"><span>Diseño gráfico</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Piezas para redes"><span>Redes</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Otro"><span>Otro</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Sitio web" data-en-value="Website"><span data-en="Website">Sitio web</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Identidad visual" data-en-value="Visual identity"><span data-en="Visual identity">Identidad visual</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Diseño gráfico" data-en-value="Graphic design"><span data-en="Graphic design">Diseño gráfico</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Piezas para redes" data-en-value="Social media content"><span data-en="Social media">Redes</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Otro" data-en-value="Other"><span data-en="Other">Otro</span></label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend class="fs-legend">¿Para cuándo?</legend>
+          <legend class="fs-legend" data-en="When do you need it?">¿Para cuándo?</legend>
           <div class="chips">
-            <label class="chip"><input type="radio" name="plazo" value="Lo antes posible"><span>Lo antes posible</span></label>
-            <label class="chip"><input type="radio" name="plazo" value="1 a 2 meses"><span>1–2 meses</span></label>
-            <label class="chip"><input type="radio" name="plazo" value="Sin apuro"><span>Sin apuro</span></label>
+            <label class="chip"><input type="radio" name="plazo" value="Lo antes posible" data-en-value="As soon as possible"><span data-en="As soon as possible">Lo antes posible</span></label>
+            <label class="chip"><input type="radio" name="plazo" value="1 a 2 meses" data-en-value="1 to 2 months"><span data-en="1–2 months">1–2 meses</span></label>
+            <label class="chip"><input type="radio" name="plazo" value="Sin apuro" data-en-value="No rush"><span data-en="No rush">Sin apuro</span></label>
           </div>
         </fieldset>
 
         <div class="field">
-          <label for="f-msg">Contanos el proyecto</label>
-          <textarea id="f-msg" name="mensaje" placeholder="Qué hace tu marca, qué querés lograr, referencias que te gusten…" required></textarea>
+          <label for="f-msg" data-en="Tell us about the project">Contanos el proyecto</label>
+          <textarea id="f-msg" name="mensaje" placeholder="Qué hace tu marca, qué querés lograr, referencias que te gusten…" data-en-placeholder="What your brand does, what you want to achieve, references you like…" required></textarea>
           <span class="err" id="e-msg"></span>
         </div>
 
         <div class="send">
-          <button type="submit" class="btn yellow" data-via="mail">Enviar por mail <span class="arr" aria-hidden="true">→</span></button>
-          <button type="submit" class="btn ghost" data-via="wa">Enviar por WhatsApp <span class="arr" aria-hidden="true">→</span></button>
-          <small>Te armamos el mensaje listo para enviarlo por mail o WhatsApp.</small>
+          <button type="submit" class="btn yellow" data-via="mail"><span data-en="Send by email">Enviar por mail</span> <span class="arr" aria-hidden="true">→</span></button>
+          <button type="submit" class="btn ghost" data-via="wa"><span data-en="Send via WhatsApp">Enviar por WhatsApp</span> <span class="arr" aria-hidden="true">→</span></button>
+          <small data-en="We put the message together, ready to send by email or WhatsApp.">Te armamos el mensaje listo para enviarlo por mail o WhatsApp.</small>
         </div>
         <div class="ok" id="ok" role="status" aria-live="polite"></div>
       </form>
@@ -516,10 +525,10 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 
 <footer>
   <div class="wrap">
-    <p class="big">Feel the<br><em>vibe.</em></p>
+    <p class="big" data-en="Feel the&lt;br&gt;&lt;em&gt;vibe.&lt;/em&gt;">Sentí la<br><em>vibra.</em></p>
     <div class="foot-row">
-      <span>© 2026 WIBRA STUDIO — Diseño web y gráfico</span>
-      <nav aria-label="Contacto">
+      <span data-en="© 2026 WIBRA STUDIO — Web and graphic design">© 2026 WIBRA STUDIO — Diseño web y gráfico</span>
+      <nav aria-label="Contacto" data-en-aria-label="Contact">
         <a href="mailto:wibrastudio@gmail.com">Mail</a>
         <a href="https://wa.me/5491138090159" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://instagram.com/wibrastudio" target="_blank" rel="noopener">Instagram</a>
@@ -530,6 +539,86 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   </div>
 </footer>
 
+<script>
+/* Idioma: español por defecto, inglés desde el menú. Los textos en inglés viven en data-en / data-en-* */
+window.wibraI18n = (() => {
+  const T = {
+    es: {
+      title: 'WIBRA STUDIO — Diseño web y gráfico',
+      desc: 'WIBRA es un estudio boutique de diseño web y diseño gráfico. Creamos marcas, sitios y piezas que se sienten.',
+      ogTitle: 'WIBRA STUDIO — Diseño que vibra',
+      ogDesc: 'Estudio boutique de diseño web y diseño gráfico.',
+      errName: 'Decinos tu nombre.', errBrand: '¿Cómo se llama tu marca?',
+      errMail: 'Necesitamos un email válido para responderte.', errMsg: 'Contanos un poco del proyecto.',
+      hi: 'Hola WIBRA!', name: 'Nombre', brand: 'Marca', email: 'Email', web: 'Web / IG', need: 'Necesito', when: 'Plazo',
+      subject: 'Nuevo proyecto — ',
+      readyWa: 'Tu mensaje está listo. Abrilo en WhatsApp y tocá enviar (+54 9 11 3809-0159).',
+      readyMail: 'Tu mensaje está listo. Abrilo en tu mail y tocá enviar (wibrastudio@gmail.com).',
+      openWa: 'Abrir WhatsApp →', openMail: 'Abrir mail →', copy: 'Copiar mensaje', copied: 'Copiado', copyFail: 'No se pudo copiar'
+    },
+    en: {
+      title: 'WIBRA STUDIO — Web and graphic design',
+      desc: 'WIBRA is a boutique web and graphic design studio. We create brands, websites and work people feel.',
+      ogTitle: 'WIBRA STUDIO — Design that vibrates',
+      ogDesc: 'Boutique web and graphic design studio.',
+      errName: 'Tell us your name.', errBrand: 'What is your brand called?',
+      errMail: 'We need a valid email to reply to you.', errMsg: 'Tell us a bit about the project.',
+      hi: 'Hi WIBRA!', name: 'Name', brand: 'Brand', email: 'Email', web: 'Website / IG', need: 'I need', when: 'Timeline',
+      subject: 'New project — ',
+      readyWa: 'Your message is ready. Open it in WhatsApp and tap send (+54 9 11 3809-0159).',
+      readyMail: 'Your message is ready. Open it in your email and hit send (wibrastudio@gmail.com).',
+      openWa: 'Open WhatsApp →', openMail: 'Open email →', copy: 'Copy message', copied: 'Copied', copyFail: 'Could not copy'
+    }
+  };
+  const textEls = [...document.querySelectorAll('[data-en]')];
+  textEls.forEach(el => el.dataset.es = el.id === 'words' ? el.textContent : el.innerHTML);
+  const attrEls = [];
+  document.querySelectorAll('*').forEach(el => {
+    for (const a of el.attributes) if (a.name.startsWith('data-en-')) {
+      const name = a.name.slice(8);
+      attrEls.push({el, name, es: el.getAttribute(name) || '', en: a.value});
+    }
+  });
+  const subs = [];
+  let lang = 'es';
+  const meta = sel => document.querySelector(sel);
+
+  function apply(next, save) {
+    lang = next === 'en' ? 'en' : 'es';
+    const d = T[lang];
+    document.documentElement.lang = lang;
+    textEls.forEach(el => {
+      const v = lang === 'en' ? el.dataset.en : el.dataset.es;
+      if (el.id === 'words') el.textContent = v; else el.innerHTML = v;
+    });
+    attrEls.forEach(({el, name, es, en}) => el.setAttribute(name, lang === 'en' ? en : es));
+    document.title = d.title;
+    meta('meta[name="description"]').content = d.desc;
+    meta('meta[property="og:title"]').content = d.ogTitle;
+    meta('meta[property="og:description"]').content = d.ogDesc;
+    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    if (save) {
+      try { localStorage.setItem('wibra-lang', lang); } catch {}
+      try { const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u); } catch {}
+    }
+    subs.forEach(fn => fn(lang));
+  }
+
+  document.querySelectorAll('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.lang !== lang) apply(b.dataset.lang, true);
+  }));
+
+  let start = 'es';
+  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('wibra-lang') || 'es'; } catch {}
+  if (start === 'en') apply('en', false);
+
+  return {
+    get lang() { return lang; },
+    t: key => T[lang][key],
+    on: fn => subs.push(fn)
+  };
+})();
+</script>
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -553,13 +642,17 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 
   /* manifiesto: palabras que se encienden */
   const words = document.getElementById('words');
-  words.innerHTML = words.textContent.trim().split(/\s+/).map(w => {
-    const it = /^\*.*\*[.,]?$/.test(w);
-    const clean = w.replace(/\*/g,'');
-    return `<span class="w${it ? ' it' : ''}">${clean}</span>`;
-  }).join(' ');
-  const ws = [...words.querySelectorAll('.w')];
-  let lit = -1;
+  let ws = [], lit = -1;
+  const splitWords = () => {
+    words.innerHTML = words.textContent.trim().split(/\s+/).map(w => {
+      const it = /^\*.*\*[.,]?$/.test(w);
+      const clean = w.replace(/\*/g,'');
+      return `<span class="w${it ? ' it' : ''}">${clean}</span>`;
+    }).join(' ');
+    ws = [...words.querySelectorAll('.w')];
+    lit = -1;
+  };
+  splitWords();
   const light = () => {
     const r = words.getBoundingClientRect();
     if (r.bottom < -200 || r.top > innerHeight + 200) return;
@@ -611,19 +704,26 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   const ok = document.getElementById('ok');
   let via = 'mail';
   form.querySelectorAll('[data-via]').forEach(b => b.addEventListener('click', () => via = b.dataset.via));
+  const i18n = window.wibraI18n, t = i18n.t;
   const req = [
-    ['f-name','e-name','Decinos tu nombre.'],
-    ['f-brand','e-brand','¿Cómo se llama tu marca?'],
-    ['f-mail','e-mail','Necesitamos un email válido para responderte.'],
-    ['f-msg','e-msg','Contanos un poco del proyecto.']
+    ['f-name','e-name','errName'],
+    ['f-brand','e-brand','errBrand'],
+    ['f-mail','e-mail','errMail'],
+    ['f-msg','e-msg','errMsg']
   ];
+  // al cambiar de idioma: re-armar el manifiesto, traducir errores visibles y cerrar el mensaje armado
+  i18n.on(() => {
+    splitWords(); if (!reduce) light();
+    req.forEach(([, er, key]) => { const e = document.getElementById(er); if (e.textContent) e.textContent = t(key); });
+    ok.innerHTML = ''; ok.classList.remove('show');
+  });
   form.addEventListener('submit', e => {
     e.preventDefault();
     let first = null;
     req.forEach(([f,er,msg]) => {
       const el = document.getElementById(f);
       const bad = !el.value.trim() || (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value));
-      document.getElementById(er).textContent = bad ? msg : '';
+      document.getElementById(er).textContent = bad ? t(msg) : '';
       el.setAttribute('aria-invalid', bad);
       if (bad && !first) first = el;
     });
@@ -631,34 +731,32 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     const d = new FormData(form);
     const serv = d.getAll('servicio').join(', ') || '—';
     const body =
-`Hola WIBRA!
+`${t('hi')}
 
-Nombre: ${d.get('nombre')}
-Marca: ${d.get('marca')}
-Email: ${d.get('email')}
-Web / IG: ${d.get('web') || '—'}
-Necesito: ${serv}
-Plazo: ${d.get('plazo') || '—'}
+${t('name')}: ${d.get('nombre')}
+${t('brand')}: ${d.get('marca')}
+${t('email')}: ${d.get('email')}
+${t('web')}: ${d.get('web') || '—'}
+${t('need')}: ${serv}
+${t('when')}: ${d.get('plazo') || '—'}
 
 ${d.get('mensaje')}`;
     const href = via === 'wa'
       ? 'https://wa.me/5491138090159?text=' + encodeURIComponent(body)
-      : 'mailto:wibrastudio@gmail.com?subject=' + encodeURIComponent('Nuevo proyecto — ' + d.get('marca')) + '&body=' + encodeURIComponent(body);
+      : 'mailto:wibrastudio@gmail.com?subject=' + encodeURIComponent(t('subject') + d.get('marca')) + '&body=' + encodeURIComponent(body);
     ok.innerHTML = '';
     const p = document.createElement('p');
-    p.textContent = via === 'wa'
-      ? 'Tu mensaje está listo. Abrilo en WhatsApp y tocá enviar (+54 9 11 3809-0159).'
-      : 'Tu mensaje está listo. Abrilo en tu mail y tocá enviar (wibrastudio@gmail.com).';
+    p.textContent = via === 'wa' ? t('readyWa') : t('readyMail');
     const row = document.createElement('div');
     row.style.cssText = 'display:flex;flex-wrap:wrap;gap:10px;margin-top:14px';
     const a = document.createElement('a');
     a.className = 'btn yellow'; a.href = href; a.target = '_blank'; a.rel = 'noopener';
-    a.textContent = via === 'wa' ? 'Abrir WhatsApp →' : 'Abrir mail →';
+    a.textContent = via === 'wa' ? t('openWa') : t('openMail');
     const c = document.createElement('button');
-    c.type = 'button'; c.className = 'btn ghost'; c.textContent = 'Copiar mensaje';
+    c.type = 'button'; c.className = 'btn ghost'; c.textContent = t('copy');
     c.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(body); c.textContent = 'Copiado'; }
-      catch { c.textContent = 'No se pudo copiar'; }
+      try { await navigator.clipboard.writeText(body); c.textContent = t('copied'); }
+      catch { c.textContent = t('copyFail'); }
     });
     row.append(a, c);
     ok.append(p, row);
@@ -854,6 +952,8 @@ window.wibraWork = (() => {
   addEventListener('resize', onResize);
   mq.addEventListener('change', onMotion);
   addEventListener('scroll', wake, {passive:true});
+  // otro idioma = otro largo del título: volver a medir
+  if (window.wibraI18n) window.wibraI18n.on(() => { if (state !== 'closed') close(true); layout(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
   layout();
   wake();

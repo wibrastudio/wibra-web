@@ -184,6 +184,16 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
   .cc-mid .cc-item:not(.cc-main){width:84%}
   .cc-out{justify-content:flex-start}
 }
+/* tablet vertical: misma composición que desktop, tarjetas grandes y juntas */
+@media (min-width:761px) and (max-width:1100px) and (orientation:portrait){
+  .cc-stage{--ow:28vw;--mw:38vw;--g:2vw;--x0:calc((100vw - 2 * var(--ow) - var(--mw) - 2 * var(--g)) / 2)}
+  .cc-col{gap:var(--g)}
+  .cc-stage .cc-col:nth-child(1){left:var(--x0)}
+  .cc-stage .cc-col:nth-child(2){left:calc(var(--x0) + var(--ow) + var(--g))}
+  .cc-stage .cc-col:nth-child(3){left:calc(var(--x0) + var(--ow) + var(--mw) + 2 * var(--g))}
+  .cc-mid .cc-item:not(.cc-main){width:84%}
+  .cc-out{justify-content:flex-start}
+}
 .cc-col{position:absolute;left:0;top:0;width:var(--ow);display:flex;flex-direction:column;justify-content:space-between;gap:max(3vw,8vh)}
 .cc-col.cc-mid{width:var(--mw);align-items:center}
 .cc-mid .cc-item:not(.cc-main){width:72%}
@@ -1197,7 +1207,8 @@ window.wibraWork = (() => {
     head.style.fontSize = '100px';
     const w = headSpan.getBoundingClientRect().width || 1;
     head.style.fontSize = (100 * (stage.clientWidth * .96) / w) + 'px';
-    const narrow = stage.clientWidth <= 760;
+    // celular y tablet vertical: tarjetas que arrancan sobre la palabra
+    const narrow = stage.clientWidth <= 760 || (stage.clientWidth <= 1100 && vh > stage.clientWidth);
     // celular: las tarjetas arrancan sobre la palabra, que se tiñe al pasar por encima (como en desktop)
     const off = narrow ? head.offsetTop - 14 : head.offsetTop + head.offsetHeight + Math.max(14, vh * .02);
     const room = vh - off;

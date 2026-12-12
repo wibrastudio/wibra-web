@@ -6,9 +6,9 @@
 <title>WIBRA STUDIO — Diseño web y gráfico</title>
 <meta name="claude:search" content="Sitio web de un estudio boutique de diseño web y diseño gráfico, con portfolio de marcas y un formulario para que las marcas cuenten su proyecto. Estética editorial con violeta, crema y un orbe de gradiente con grano, tipografía serif itálica grande. Landing page de agencia creativa, portfolio de diseño.">
 
-<meta name="description" content="WIBRA es un estudio boutique de diseño web y diseño gráfico. Creamos marcas, sitios y piezas que se sienten.">
+<meta name="description" content="WIBRA es un estudio de diseño gráfico y web. Llevamos marcas y artistas al siguiente nivel.">
 <meta property="og:title" content="WIBRA STUDIO — Design that vibrates">
-<meta property="og:description" content="Estudio boutique de diseño web y diseño gráfico.">
+<meta property="og:description" content="Graphic & Web Design Studio. Llevamos marcas y artistas al siguiente nivel.">
 <meta name="theme-color" content="#5B3590">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
@@ -119,6 +119,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .hero-bottom{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;padding-top:clamp(28px,4vh,48px);padding-bottom:clamp(22px,3.4vh,40px);border-top:1px solid var(--line);margin-top:clamp(28px,4vh,48px)}
 .hero-bottom p{max-width:44ch;color:var(--muted);font-size:1.02rem}
 .hero-bottom p strong{color:var(--ink);font-weight:500}
+.hero-bottom p.lead{font-size:clamp(1.1rem,1.55vw,1.45rem);line-height:1.4;max-width:30ch}
 .fade-in{opacity:0;animation:fade 1s .7s var(--ease) forwards}
 @keyframes fade{to{opacity:1}}
 .btn{display:inline-flex;align-items:center;gap:.8em;background:var(--violet);color:var(--cream);border:0;border-radius:99px;padding:18px 30px;font-size:.92rem;font-weight:500;cursor:pointer;transition:transform .25s var(--ease), background .3s;min-height:52px;white-space:nowrap}
@@ -234,6 +235,33 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .step + .step::before{left:0}
 .step:hover::before{width:100%}
 
+/* ---------- WE ARE WIBRA ---------- */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.energy{position:relative;background:var(--night);color:var(--cream);overflow:hidden;isolation:isolate;text-align:center;padding:clamp(110px,18vh,200px) 0}
+.energy::before{content:"";position:absolute;left:-10%;right:-10%;top:15%;bottom:-35%;z-index:-2;background:radial-gradient(closest-side,rgba(184,115,181,.32),rgba(91,53,144,.18) 55%,transparent)}
+.energy-waves{position:absolute;left:0;right:0;top:50%;height:clamp(90px,16vw,220px);transform:translateY(-50%);z-index:-1;overflow:hidden;opacity:.5}
+.wv{position:absolute;left:0;top:0;width:200%;height:100%;fill:none;stroke-width:1.5;vector-effect:non-scaling-stroke;will-change:transform;animation:wave 7s linear infinite}
+.wv path{vector-effect:non-scaling-stroke}
+.wv-1{stroke:var(--yellow)}
+.wv-2{stroke:var(--pink);top:14%;height:72%;animation-duration:11s;animation-direction:reverse}
+@keyframes wave{to{transform:translate3d(-50%,0,0)}}
+.en-l{display:block;overflow:hidden;padding:0 .1em .14em;margin:0 0 -.14em}
+.en-l > span{display:inline-block;transform:translateY(115%);transition:transform 1.2s var(--ease)}
+.energy.in .en-l > span{transform:none}
+.energy.in .en-word > span{transition-delay:.12s}
+.energy.in .en-3 > span{transition-delay:.26s}
+.en-1,.en-3{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,5.6vw,5.8rem);line-height:1;letter-spacing:-.02em}
+.en-3 em{font-style:italic;color:var(--yellow)}
+.en-word{white-space:nowrap;font-family:var(--sans);font-weight:600;font-size:clamp(5rem,23vw,23rem);line-height:.9;letter-spacing:-.05em}
+.en-word b{display:inline-block;font-weight:600;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:linear-gradient(100deg,var(--yellow) 0%,var(--pink) 30%,#8f5fd0 55%,var(--pink) 75%,var(--yellow) 100%);background-size:300% 100%;
+  animation:vib 2.4s ease-in-out infinite,sheen 7s linear infinite;animation-delay:calc(var(--i) * -.22s),calc(var(--i) * -.5s)}
+.en-word i{font-family:var(--serif);font-style:normal;font-weight:400;color:var(--yellow);font-size:.45em;letter-spacing:0}
+/* al pasar el mouse la palabra se energiza */
+.en-word:hover b{animation-duration:.42s,7s}
+@keyframes vib{0%,100%{transform:translate3d(0,0,0) rotate(0)}25%{transform:translate3d(0,-.035em,0) rotate(-1.2deg)}75%{transform:translate3d(0,.02em,0) rotate(.9deg)}}
+@keyframes sheen{to{background-position:300% 0}}
+.is-off .wv,.is-off .en-word b{animation-play-state:paused}
 /* ---------- CONTACT ---------- */
 .contact{background:var(--violet);color:var(--cream);padding:clamp(110px,16vh,180px) 0;position:relative;overflow:hidden;isolation:isolate}
 .contact .orb{opacity:.55;top:-30%;right:-30%;width:min(80vw,1000px)}
@@ -298,6 +326,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 @media (max-width:760px){
   .nav ul li:not(:last-child):not(.lang-li){display:none}
   .hero-bottom{grid-template-columns:1fr}
+  .hero-top .wrap{flex-direction:column;gap:4px}
+  .hero-top .wrap span{white-space:nowrap}
+  .en-word{font-size:26vw}
   .hero-bottom .btn{width:100%;justify-content:center}
   .orb{width:130vw;right:-50vw;top:8vh}
   .sec-head{flex-direction:column;align-items:start}
@@ -308,6 +339,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   .send .btn{width:100%;justify-content:center}
 }
 @media (prefers-reduced-motion:reduce){
+  .en-l > span{transform:none}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .line > span{transform:none}
   .fade-in{opacity:1}
@@ -378,13 +410,13 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
         <span class="line"><span><em>vibrate.</em></span></span>
       </h1>
       <div class="hero-bottom fade-in">
-        <p data-en="&lt;strong&gt;We design websites and visual identities&lt;/strong&gt; for brands that don't want to look like everyone else. Less template, more character."><strong>Diseñamos sitios web e identidades visuales</strong> para marcas que no quieren verse como todas. Menos plantilla, más carácter.</p>
+        <p class="lead" data-en="&lt;strong&gt;Elevating brands and artists&lt;/strong&gt; to the next level."><strong>Llevamos marcas y artistas</strong> al siguiente nivel.</p>
         <a href="#contacto" class="btn"><span data-en="Tell us about your brand">Contanos de tu marca</span> <span class="arr" aria-hidden="true">→</span></a>
       </div>
     </div>
     <div class="hero-top">
       <div class="wrap label fade-in">
-        <span data-en="Boutique design studio">Estudio boutique de diseño</span>
+        <span>Graphic &amp; Web Design Studio</span>
         <span data-en="Est. Argentina">Desde Argentina</span>
       </div>
     </div>
@@ -403,19 +435,19 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     <div class="orb" aria-hidden="true"></div>
     <div class="wrap">
       <span class="label" data-en="— The studio">— El estudio</span>
-      <h2 class="words" id="words" data-en="We don't do templates. We make brands people *feel,* websites people *remember* and work that makes people *vibrate.*">No hacemos plantillas. Hacemos marcas que se *sienten,* sitios que se *recuerdan* y piezas que hacen *vibrar* a quien las mira.</h2>
+      <h2 class="words" id="words" data-en="We don't do templates. We make design people *feel,* websites people *remember* and work that makes people *vibrate.*">No hacemos plantillas. Hacemos diseño que se *siente,* sitios que se *recuerdan* y piezas que hacen *vibrar* a quien las mira.</h2>
       <div class="manifesto-foot">
         <div>
           <h3 data-en="&lt;small&gt;01&lt;/small&gt;Web design"><small>01</small>Diseño web</h3>
           <p data-en="Custom websites, fast and polished down to the last detail. Built to make your brand shine and get people writing to you.">Sitios a medida, rápidos y cuidados hasta el último detalle. Pensados para que tu marca se luzca y la gente te escriba.</p>
         </div>
         <div>
-          <h3 data-en="&lt;small&gt;02&lt;/small&gt;Visual identity"><small>02</small>Identidad visual</h3>
-          <p data-en="Logo, palette, typography and a system that works everywhere: from packaging to screen.">Logo, paleta, tipografía y un sistema que funciona en todos lados: del packaging a la pantalla.</p>
+          <h3 data-en="&lt;small&gt;02&lt;/small&gt;Graphic design"><small>02</small>Diseño gráfico</h3>
+          <p data-en="Campaigns, print and digital pieces and editorial work, with an art direction of its own for every brand and artist.">Campañas, piezas impresas y digitales y editorial, con una dirección de arte propia para cada marca y artista.</p>
         </div>
         <div>
-          <h3 data-en="&lt;small&gt;03&lt;/small&gt;Graphic design"><small>03</small>Diseño gráfico</h3>
-          <p data-en="Social media content, campaigns, editorial and everything your brand needs to say in a style of its own.">Piezas para redes, campañas, editorial y todo lo que tu marca necesite comunicar con estilo propio.</p>
+          <h3 data-en="&lt;small&gt;03&lt;/small&gt;Social media content"><small>03</small>Piezas para redes</h3>
+          <p data-en="Posts, carousels and stories designed so your brand looks like itself in every feed.">Posteos, carruseles y stories pensados para que tu marca se vea con estilo propio en cada feed.</p>
         </div>
       </div>
     </div>
@@ -424,7 +456,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
   <!-- PORTFOLIO -->
   <section class="work" id="trabajos">
     <div class="wrap work-intro">
-      <p data-en="Some of the brands that trusted us. Every project, a different identity.">Algunas de las marcas que confiaron en nosotros. Cada proyecto, una identidad distinta.</p>
+      <p data-en="Some of the brands that trusted us. Every project, a style of its own.">Algunas de las marcas que confiaron en nosotros. Cada proyecto, con un estilo propio.</p>
     </div>
     <!-- Columnas a contramano: el scroll sube la columna central y baja las de los costados.
          Reemplazar cada .cover-in por la imagen real del proyecto: <img src="work/pioneer.jpg" alt=""> -->
@@ -460,8 +492,22 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
       <div class="steps">
         <div class="step"><span class="label" data-en="Step 01">Paso 01</span><h3 data-en="&lt;em&gt;We listen&lt;/em&gt;"><em>Escuchamos</em></h3><p data-en="We get to know your brand, your audience and what you want to achieve. No endless forms.">Entendemos tu marca, tu público y lo que querés lograr. Sin formularios eternos.</p></div>
         <div class="step"><span class="label" data-en="Step 02">Paso 02</span><h3 data-en="&lt;em&gt;We design&lt;/em&gt;"><em>Diseñamos</em></h3><p data-en="We create a visual direction of our own and carry it into every piece, reviewing it together with you.">Creamos una dirección visual propia y la llevamos a cada pieza, con revisiones en conjunto.</p></div>
-        <div class="step"><span class="label" data-en="Step 03">Paso 03</span><h3 data-en="&lt;em&gt;We launch&lt;/em&gt;"><em>Lanzamos</em></h3><p data-en="We hand over everything ready to use: website online, final files and brand guide.">Entregamos todo listo para usar: sitio online, archivos finales y guía de marca.</p></div>
+        <div class="step"><span class="label" data-en="Step 03">Paso 03</span><h3 data-en="&lt;em&gt;We launch&lt;/em&gt;"><em>Lanzamos</em></h3><p data-en="We hand over everything ready to use: website online and final files for every piece.">Entregamos todo listo para usar: sitio online y archivos finales de cada pieza.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- WE ARE WIBRA -->
+  <section class="energy" id="energy">
+    <h2 class="sr">We are WIBRA, we are energy.</h2>
+    <div class="energy-waves" aria-hidden="true">
+      <svg class="wv wv-1" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 C 50 10, 100 10, 150 50 S 250 90, 300 50 S 400 10, 450 50 S 550 90, 600 50 S 700 10, 750 50 S 850 90, 900 50 S 1000 10, 1050 50 S 1150 90, 1200 50"/></svg>
+      <svg class="wv wv-2" viewBox="0 0 1200 100" preserveAspectRatio="none"><path d="M0 50 C 50 10, 100 10, 150 50 S 250 90, 300 50 S 400 10, 450 50 S 550 90, 600 50 S 700 10, 750 50 S 850 90, 900 50 S 1000 10, 1050 50 S 1150 90, 1200 50"/></svg>
+    </div>
+    <div class="wrap energy-inner" aria-hidden="true">
+      <p class="en-l en-1"><span>We are</span></p>
+      <p class="en-l en-word"><span><b style="--i:0">W</b><b style="--i:1">I</b><b style="--i:2">B</b><b style="--i:3">R</b><b style="--i:4">A</b><i>,</i></span></p>
+      <p class="en-l en-3"><span>we are <em>energy.</em></span></p>
     </div>
   </section>
 
@@ -508,9 +554,9 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
           <legend class="fs-legend" data-en="What do you need?">¿Qué necesitás?</legend>
           <div class="chips">
             <label class="chip"><input type="checkbox" name="servicio" value="Sitio web" data-en-value="Website"><span data-en="Website">Sitio web</span></label>
-            <label class="chip"><input type="checkbox" name="servicio" value="Identidad visual" data-en-value="Visual identity"><span data-en="Visual identity">Identidad visual</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Diseño gráfico" data-en-value="Graphic design"><span data-en="Graphic design">Diseño gráfico</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Piezas para redes" data-en-value="Social media content"><span data-en="Social media">Redes</span></label>
+            <label class="chip"><input type="checkbox" name="servicio" value="Dirección de arte" data-en-value="Art direction"><span data-en="Art direction">Dirección de arte</span></label>
             <label class="chip"><input type="checkbox" name="servicio" value="Otro" data-en-value="Other"><span data-en="Other">Otro</span></label>
           </div>
         </fieldset>
@@ -563,9 +609,9 @@ window.wibraI18n = (() => {
   const T = {
     es: {
       title: 'WIBRA STUDIO — Diseño web y gráfico',
-      desc: 'WIBRA es un estudio boutique de diseño web y diseño gráfico. Creamos marcas, sitios y piezas que se sienten.',
+      desc: 'WIBRA es un estudio de diseño gráfico y web. Llevamos marcas y artistas al siguiente nivel.',
       ogTitle: 'WIBRA STUDIO — Design that vibrates',
-      ogDesc: 'Estudio boutique de diseño web y diseño gráfico.',
+      ogDesc: 'Graphic & Web Design Studio. Llevamos marcas y artistas al siguiente nivel.',
       errName: 'Decinos tu nombre.', errBrand: '¿Cómo se llama tu marca?',
       errMail: 'Necesitamos un email válido para responderte.', errMsg: 'Contanos un poco del proyecto.',
       hi: 'Hola WIBRA!', name: 'Nombre', brand: 'Marca', email: 'Email', web: 'Web / IG', need: 'Necesito', when: 'Plazo',
@@ -576,9 +622,9 @@ window.wibraI18n = (() => {
     },
     en: {
       title: 'WIBRA STUDIO — Web and graphic design',
-      desc: 'WIBRA is a boutique web and graphic design studio. We create brands, websites and work people feel.',
+      desc: 'WIBRA is a graphic & web design studio. Elevating brands and artists to the next level.',
       ogTitle: 'WIBRA STUDIO — Design that vibrates',
-      ogDesc: 'Boutique web and graphic design studio.',
+      ogDesc: 'Graphic & Web Design Studio. Elevating brands and artists to the next level.',
       errName: 'Tell us your name.', errBrand: 'What is your brand called?',
       errMail: 'We need a valid email to reply to you.', errMsg: 'Tell us a bit about the project.',
       hi: 'Hi WIBRA!', name: 'Name', brand: 'Brand', email: 'Email', web: 'Website / IG', need: 'I need', when: 'Timeline',
@@ -653,11 +699,16 @@ window.wibraI18n = (() => {
     e.target.classList.toggle('is-off', !e.isIntersecting);
     if (e.target.classList.contains('hero')) heroOn = e.isIntersecting;
   }), {rootMargin: '100px 0px'});
-  document.querySelectorAll('.hero,.band,.manifesto,#cc-runway,.contact').forEach(el => offIO.observe(el));
+  document.querySelectorAll('.hero,.band,.manifesto,#cc-runway,.energy,.contact').forEach(el => offIO.observe(el));
+
+  /* We are WIBRA: entra cuando aparece en pantalla */
+  const energy = document.getElementById('energy');
+  const enIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { energy.classList.add('in'); enIO.disconnect(); } }), {threshold: .3});
+  enIO.observe(energy);
 
   /* nav: fondo al scrollear + modo oscuro sobre secciones oscuras */
   const nav = document.getElementById('nav');
-  const darkSecs = [...document.querySelectorAll('.manifesto,.contact,footer')];
+  const darkSecs = [...document.querySelectorAll('.manifesto,.energy,.contact,footer')];
   const navUpdate = () => {
     nav.classList.toggle('scrolled', scrollY > 40);
     const y = 38;

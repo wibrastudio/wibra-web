@@ -487,6 +487,8 @@ em,.it{color:var(--yellow)}
 .nav.scrolled .logo{height:23px}
 .nav.scrolled .pill{padding:7px 16px !important}
 .nav.scrolled{box-shadow:0 1px 0 rgba(241,238,255,.08)}
+/* footer en celular: la bajada en su propia línea, sin guion */
+@media (max-width:760px){.foot-dash{display:none}.foot-tag{display:block;margin-top:6px}}
 /* logo del footer, un poco más chico */
 .logo-slot .logo{height:30px}
 /* menú: todo en mayúsculas y JetBrains Mono */
@@ -849,7 +851,7 @@ footer{background:var(--night);border-top:1px solid var(--line)}
   <div class="wrap">
     <p class="big">Feel the<br><em>vibe.</em></p>
     <div class="foot-row">
-      <span>© 2026 WIBRA STUDIO — Graphic &amp; Web Design Studio</span>
+      <span>© 2026 WIBRA STUDIO<span class="foot-dash"> — </span><span class="foot-tag">Graphic &amp; Web Design Studio</span></span>
       <nav aria-label="Contacto" data-en-aria-label="Contact">
         <a href="mailto:wibrastudio@gmail.com">Mail</a>
         <a href="https://wa.me/5491138090159" target="_blank" rel="noopener">WhatsApp</a>

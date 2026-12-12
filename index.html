@@ -181,6 +181,27 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .cc-stage:not(.is-open) .cc-item:hover .cc-clip,.cc-stage:not(.is-open) .cc-item:focus-visible .cc-clip{transform:scale(.88,.95)}
 .cc-stage:not(.is-open) .cc-item:hover .cover,.cc-stage:not(.is-open) .cc-item:focus-visible .cover{transform:scale(calc(1.06/.88),calc(1.06/.95))}
 .cc-stage.is-open .cc-item{pointer-events:none}
+.cc-stage.is-open{touch-action:none}
+/* galería dentro de una tarjeta (Drops a Banger): pasa sola, revelando cada portada de arriba hacia abajo */
+.gal{background:#0e0e0e}
+.gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;clip-path:inset(0 0 100% 0);transform:scale(1.08);z-index:0}
+.gal img.is-on{opacity:1;clip-path:inset(0 0 0 0);transform:none;z-index:2;transition:clip-path 1.15s var(--ease),transform 1.8s var(--ease)}
+.gal img.was{opacity:1;clip-path:inset(0 0 0 0);z-index:1;transform:scale(.94) translateY(3%);filter:brightness(.35) blur(2px);transition:transform 1.15s var(--ease),filter 1.15s var(--ease)}
+.gal-bar{position:absolute;left:14%;right:14%;bottom:5.5%;z-index:3;display:flex;gap:4px}
+.gal-bar span{flex:1;height:2px;border-radius:2px;background:rgba(247,242,241,.18);overflow:hidden}
+.gal-bar i{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:0 50%}
+.gal-bar span.done i{transform:scaleX(1)}
+.gal-bar span.is-on i{animation:galfill 3.4s linear forwards}
+@keyframes galfill{to{transform:scaleX(1)}}
+.is-off .gal-bar i{animation-play-state:paused}
+.gal-nav{position:absolute;z-index:6;left:0;right:0;top:var(--gy,50%);transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;padding-inline:max(10px,calc(50% - var(--gw,300px) / 2 - 74px));pointer-events:none;opacity:0;transition:opacity .5s var(--ease)}
+.gal-nav .gal-btn{pointer-events:auto}
+.cc-stage.has-gal .gal-nav{opacity:1}
+.gal-btn{width:46px;height:46px;border-radius:50%;border:1px solid var(--ink);background:var(--cream);color:var(--ink);font-size:1rem;cursor:pointer;transition:background .3s,color .3s,transform .25s var(--ease)}
+.gal-btn:hover{background:var(--ink);color:var(--cream)}
+.gal-btn:active{transform:scale(.92)}
+.gal-count{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.gal img.is-on,.gal img.was{transition:none}.gal img.was{opacity:0}}
 .cc-head{position:absolute;left:0;right:0;bottom:0;z-index:4;margin:0;text-align:center;pointer-events:none;color:#fff;mix-blend-mode:difference;font-family:var(--serif);font-weight:400;text-transform:uppercase;line-height:.8;letter-spacing:-.02em;white-space:nowrap;transform-origin:50% 0;font-size:11vw}
 .cc-head span{display:inline-block;transform:translateY(.08em)}
 .cc-back{position:absolute;z-index:6;top:92px;left:var(--pad);min-height:44px;padding:10px 20px;border:1px solid var(--ink);border-radius:99px;background:var(--cream);color:var(--ink);font-size:.85rem;cursor:pointer;opacity:0;transition:background .3s,color .3s}
@@ -343,7 +364,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
     transform:translate3d(-50%,140%,0);opacity:0;transition:transform .8s var(--ease),opacity .5s var(--ease)}
   .dock.show{transform:translate3d(-50%,0,0);opacity:1}
   /* con el teclado abierto (escribiendo en el form) se esconde */
-  .dock.typing{transform:translate3d(-50%,140%,0);opacity:0}
+  .dock.typing,html:has(.cc-stage.is-open) .dock{transform:translate3d(-50%,140%,0);opacity:0}
   .dock-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;min-height:50px;border-radius:99px;
     font-size:.9rem;font-weight:500;letter-spacing:.01em;color:var(--cream);-webkit-tap-highlight-color:transparent;
     transition:transform .25s var(--ease),background .3s}
@@ -485,7 +506,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
           <button class="cc-item" type="button" data-title="ADRA" aria-label="ADRA, ver proyecto" data-en-aria-label="ADRA, view project" data-cursor><span class="cc-clip"><span class="cover c2"><span class="cover-in"></span><span class="name">ADRA</span></span></span></button>
         </div>
         <div class="cc-col cc-mid">
-          <button class="cc-item" type="button" data-title="Dandy Driver" aria-label="Dandy Driver, ver proyecto" data-en-aria-label="Dandy Driver, view project" data-cursor><span class="cc-clip"><span class="cover c3"><span class="cover-in"></span><span class="name">Dandy<br><em>Driver</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Drops a Banger — Portadas Melted" data-en-data-title="Drops a Banger — Melted Covers" aria-label="Drops a Banger, portadas melted, ver proyecto" data-en-aria-label="Drops a Banger, melted covers, view project" data-cursor><span class="cc-clip"><span class="cover gal" data-gallery><img src="work/drops-a-banger/mix-54.jpg" alt="Portada Banger Podcast #54" data-en-alt="Banger Podcast #54 cover" width="900" height="900" loading="eager" decoding="async" class="is-on"><img src="work/drops-a-banger/mix-55.jpg" alt="Portada Banger Podcast #55" data-en-alt="Banger Podcast #55 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-56.jpg" alt="Portada Banger Podcast #56" data-en-alt="Banger Podcast #56 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-57.jpg" alt="Portada Banger Podcast #57" data-en-alt="Banger Podcast #57 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-61.jpg" alt="Portada Banger Podcast #61" data-en-alt="Banger Podcast #61 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-62.jpg" alt="Portada Banger Podcast #62" data-en-alt="Banger Podcast #62 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-63.jpg" alt="Portada Banger Podcast #63" data-en-alt="Banger Podcast #63 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-65.jpg" alt="Portada Banger Podcast #65" data-en-alt="Banger Podcast #65 cover" width="900" height="900" loading="lazy" decoding="async"><span class="gal-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></span></span></span></button>
           <button class="cc-item" type="button" data-title="Amancay" aria-label="Amancay, ver proyecto" data-en-aria-label="Amancay, view project" data-cursor><span class="cc-clip"><span class="cover c4"><span class="cover-in"></span><span class="name"><em>Amancay</em></span></span></span></button>
           <button class="cc-item" type="button" data-title="Miami Home Ideas" aria-label="Miami Home Ideas, ver proyecto" data-en-aria-label="Miami Home Ideas, view project" data-cursor><span class="cc-clip"><span class="cover c5"><span class="cover-in"></span><span class="name">Miami<br>Home <em>Ideas</em></span></span></span></button>
         </div>
@@ -494,6 +515,11 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
           <button class="cc-item" type="button" data-title="Odyssey" aria-label="Odyssey, ver proyecto" data-en-aria-label="Odyssey, view project" data-cursor><span class="cc-clip"><span class="cover c7"><span class="cover-in"><span class="orbit"></span></span><span class="name"><em>Odyssey</em></span></span></span></button>
         </div>
         <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
+        <div class="gal-nav" id="gal-nav" hidden>
+          <button type="button" class="gal-btn" data-dir="-1" aria-label="Portada anterior" data-en-aria-label="Previous cover"><span aria-hidden="true">←</span></button>
+          <span class="gal-count" id="gal-count" aria-live="polite">01 / 08</span>
+          <button type="button" class="gal-btn" data-dir="1" aria-label="Portada siguiente" data-en-aria-label="Next cover"><span aria-hidden="true">→</span></button>
+        </div>
         <button class="cc-back" type="button" id="cc-back" hidden><span aria-hidden="true">←</span> <span data-en="Back">Volver</span></button>
         <div class="cc-title-wrap" aria-live="polite"><p class="cc-title" id="cc-title"></p></div>
       </div>
@@ -898,6 +924,50 @@ ${d.get('mensaje')}`;
 </script>
 <script>
 /* Counter columns: portfolio con columnas a contramano + detalle al seleccionar */
+/* Galerías dentro de una tarjeta del portfolio: pasan solas (la barra marca el tiempo) y en el detalle se pasan con flechas, teclado o swipe */
+window.wibraGal = (() => {
+  const nav = document.getElementById('gal-nav');
+  const count = document.getElementById('gal-count');
+  const pad = n => String(n).padStart(2, '0');
+  let active = null;
+  function show(g, i, prev) {
+    g.imgs.forEach((im, k) => { im.classList.toggle('is-on', k === i); im.classList.toggle('was', k === prev); });
+    const next = g.imgs[(i + 1) % g.imgs.length];
+    if (next.loading === 'lazy') next.loading = 'eager';
+    g.segs.forEach((s, k) => { s.classList.remove('is-on'); s.classList.toggle('done', k < i); });
+    void g.el.offsetWidth;            // reinicia la barra del tramo actual
+    g.segs[i].classList.add('is-on');
+    if (g === active) count.textContent = pad(i + 1) + ' / ' + pad(g.imgs.length);
+  }
+  function go(g, n) {
+    const L = g.imgs.length, prev = g.i;
+    g.i = ((n % L) + L) % L;
+    if (g.i !== prev) show(g, g.i, prev);
+  }
+  const gals = [...document.querySelectorAll('[data-gallery]')].map(el => {
+    const g = {el, imgs: [...el.querySelectorAll('img')], segs: [...el.querySelectorAll('.gal-bar span')], i: 0};
+    g.segs.forEach(s => s.firstElementChild.addEventListener('animationend', () => go(g, g.i + 1)));
+    show(g, 0, -1);
+    return g;
+  });
+  if (nav) nav.addEventListener('click', e => { const b = e.target.closest('.gal-btn'); if (b && active) go(active, active.i + Number(b.dataset.dir)); });
+  return {
+    open(el, stage, geo) {
+      active = gals.find(g => g.el === el) || null;
+      if (!active || !nav) return false;
+      nav.style.setProperty('--gy', geo.cy + 'px');
+      nav.style.setProperty('--gw', geo.w + 'px');
+      count.textContent = pad(active.i + 1) + ' / ' + pad(active.imgs.length);
+      nav.hidden = false;
+      requestAnimationFrame(() => stage.classList.add('has-gal'));
+      return true;
+    },
+    close(stage) { stage.classList.remove('has-gal'); },
+    hide() { if (nav) nav.hidden = true; active = null; },
+    step(d) { if (!active) return false; go(active, active.i + d); return true; }
+  };
+})();
+
 window.wibraWork = (() => {
   const runway = document.getElementById('cc-runway');
   const stage = document.getElementById('cc-stage');
@@ -922,7 +992,7 @@ window.wibraWork = (() => {
   let target = 0, smooth = 0, applied = -1;
   let state = 'closed';            // closed | opening | open | closing
   let T = 0, total = DUR;          // timeline clock in ms
-  let plan = null, selected = null, savedScroll = 0;
+  let plan = null, selected = null, savedScroll = 0, geo = {cy: 0, w: 0};
   let raf = 0, last = performance.now(), alive = true;
   // el loop solo corre mientras algo se mueve; scroll, abrir y cerrar lo despiertan
   function wake() { if (alive && !raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
@@ -988,6 +1058,7 @@ window.wibraWork = (() => {
       }
     });
     total = DUR + Math.max(0, i - 1) * STAGGER;
+    geo = {cy: (top + bottom) / 2, w: fitH * .75};
     return out;
   }
   function render() {
@@ -1021,6 +1092,7 @@ window.wibraWork = (() => {
     cols.forEach(c => c.style.zIndex = c === col ? 3 : 1);
     btn.style.zIndex = 2;
     title.textContent = btn.dataset.title || '';
+    if (window.wibraGal) wibraGal.open(btn.querySelector('[data-gallery]'), stage, geo);
     stage.classList.add('is-open');
     if (cursor) cursor.classList.remove('big-c');
     items.forEach(el => el.tabIndex = -1);
@@ -1033,6 +1105,7 @@ window.wibraWork = (() => {
   function close(instant) {
     if (state === 'closed' || state === 'closing' && !instant) return;
     state = 'closing'; wake();
+    if (window.wibraGal) wibraGal.close(stage);
     if (reduce || instant) { T = 0; finishClose(); }
   }
   function finishClose() {
@@ -1042,6 +1115,7 @@ window.wibraWork = (() => {
     head.style.transform = ''; back.style.opacity = '0'; back.hidden = true;
     title.style.opacity = '0';
     stage.classList.remove('is-open');
+    if (window.wibraGal) wibraGal.hide();
     lock(false);
     if (Math.abs(scrollY - savedScroll) > 1) window.scrollTo({top: savedScroll, behavior: 'instant'});
     state = 'closed'; plan = null;
@@ -1069,7 +1143,19 @@ window.wibraWork = (() => {
 
   const onClick = e => { const b = e.target.closest('.cc-item'); if (b && stage.contains(b)) open(b); };
   const onBack = () => close();
-  const onKey = e => { if (e.key === 'Escape' && (state === 'open' || state === 'opening')) { e.preventDefault(); close(); } };
+  const onKey = e => {
+    if (state !== 'open' && state !== 'opening') return;
+    if (e.key === 'Escape') { e.preventDefault(); close(); }
+    else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && window.wibraGal && wibraGal.step(e.key === 'ArrowRight' ? 1 : -1)) e.preventDefault();
+  };
+  // swipe en el detalle para pasar portadas
+  let sx = null, sy = 0;
+  stage.addEventListener('pointerdown', e => { if (state === 'open') { sx = e.clientX; sy = e.clientY; } });
+  stage.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.3 && window.wibraGal) wibraGal.step(dx < 0 ? 1 : -1);
+  });
   let rzT = 0;
   const onResize = () => {
     if (state !== 'closed') close(true);

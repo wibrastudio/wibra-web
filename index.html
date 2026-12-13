@@ -253,7 +253,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .cc-head span{display:inline-block;transform:translateY(.08em)}
 .cc-back{position:absolute;z-index:6;top:92px;left:var(--pad);min-height:44px;padding:10px 20px;border:1px solid var(--ink);border-radius:99px;background:var(--cream);color:var(--ink);font-size:.85rem;cursor:pointer;opacity:0;transition:background .3s,color .3s}
 .cc-back:hover{background:var(--ink);color:var(--cream)}
-.cc-title-wrap{position:absolute;z-index:6;top:88px;left:0;right:0;overflow:hidden;text-align:center;pointer-events:none;padding-inline:calc(var(--pad) + 120px)}
+.cc-title-wrap{position:absolute;z-index:6;top:88px;left:0;right:0;overflow:hidden;text-align:center;pointer-events:none;padding-inline:calc(var(--pad) + 210px)}
 .cc-title{font-family:var(--serif);font-style:italic;font-size:clamp(1.6rem,3.4vw,3rem);line-height:1.1;color:var(--violet);transform:translateY(-100%) scaleY(3);transform-origin:50% 0;opacity:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){
   .cc-title-wrap{top:140px;padding-inline:var(--pad)}
@@ -543,6 +543,14 @@ em,.it{color:var(--yellow)}
 .cc-back:hover,.gal-btn:hover{background:var(--cream);color:var(--night)}
 .cc-back{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
 .cc-title{color:var(--yellow)}
+/* botón "Ver página web" en el detalle de un proyecto web: espejo del botón Volver */
+.cc-visit{position:absolute;z-index:6;top:92px;right:var(--pad);display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:99px;
+  background:var(--cream);color:var(--night);border:1px solid var(--cream);text-decoration:none;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;
+  opacity:0;transition:background .3s,color .3s,border-color .3s,box-shadow .3s,transform .2s}
+.cc-visit:hover{background:var(--violet);border-color:var(--beam);color:var(--cream);box-shadow:0 0 28px rgba(91,58,230,.45)}
+.cc-visit:active{transform:scale(.96)}
+.cc-visit:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+@media (max-width:760px){.cc-visit{top:84px;padding:10px 16px}}
 .cc-item,.cc-clip{border-radius:12px}
 
 /* TÍTULOS DE SECCIÓN en grotesca, palabra clave en serif itálica */
@@ -832,15 +840,15 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
     <div class="cc-runway" id="cc-runway">
       <div class="cc-stage" id="cc-stage">
         <div class="cc-col cc-out">
-          <button class="cc-item" type="button" data-title="Pioneer" aria-label="Pioneer, ver proyecto" data-en-aria-label="Pioneer, view project" data-cursor><span class="cc-clip"><span class="cover c1"><span class="cover-in"></span><span class="name">Pioneer</span></span></span></button>
-          <button class="cc-item" type="button" data-title="ADRA" aria-label="ADRA, ver proyecto" data-en-aria-label="ADRA, view project" data-cursor><span class="cc-clip"><span class="cover c2"><span class="cover-in"></span><span class="name">ADRA</span></span></span></button>
+          <button class="cc-item" type="button" data-title="RD Arquitectura Studio — Sitio Web" data-en-data-title="RD Arquitectura Studio — Website" data-url="https://rdarquitecturastudio.com/" aria-label="RD Arquitectura Studio, sitio web, ver proyecto" data-en-aria-label="RD Arquitectura Studio, website, view project" data-cursor><span class="cc-clip"><span class="cover gal" data-gallery><img src="work/rd-arquitectura/home.jpg" alt="Inicio del sitio de RD Arquitectura Studio en computadora y celular" data-en-alt="RD Arquitectura Studio home page on desktop and mobile" width="1000" height="1000" loading="lazy" decoding="async" class="is-on"><img src="work/rd-arquitectura/proyectos.jpg" alt="Galería de proyectos del sitio de RD Arquitectura Studio" data-en-alt="RD Arquitectura Studio project gallery" width="1000" height="1000" loading="lazy" decoding="async"><img src="work/rd-arquitectura/testimonios.jpg" alt="Sección de testimonios del sitio de RD Arquitectura Studio" data-en-alt="RD Arquitectura Studio testimonials section" width="1000" height="1000" loading="lazy" decoding="async"><img src="work/rd-arquitectura/equipo.jpg" alt="Sección de equipo del sitio de RD Arquitectura Studio" data-en-alt="RD Arquitectura Studio team section" width="1000" height="1000" loading="lazy" decoding="async"><span class="gal-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></span></span></span></button>
+          <button class="cc-item" type="button" data-title="ADRA Argentina — Sitio Web" data-en-data-title="ADRA Argentina — Website" data-url="https://adra.org.ar/" aria-label="ADRA Argentina, sitio web, ver proyecto" data-en-aria-label="ADRA Argentina, website, view project" data-cursor><span class="cc-clip"><span class="cover gal" data-gallery><img src="work/adra/home.jpg" alt="Inicio del sitio de ADRA Argentina en computadora y celular" data-en-alt="ADRA Argentina home page on desktop and mobile" width="1000" height="1000" loading="lazy" decoding="async" class="is-on"><img src="work/adra/impacto.jpg" alt="Sección de impacto del sitio de ADRA Argentina" data-en-alt="ADRA Argentina impact section" width="1000" height="1000" loading="lazy" decoding="async"><img src="work/adra/donar.jpg" alt="Llamado a donar y pie del sitio de ADRA Argentina" data-en-alt="ADRA Argentina donation call and footer" width="1000" height="1000" loading="lazy" decoding="async"><span class="gal-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></span></span></span></button>
         </div>
         <div class="cc-col cc-mid">
           <button class="cc-item cc-main" type="button" data-title="Drops a Banger — Portadas Melted" data-en-data-title="Drops a Banger — Melted Covers" aria-label="Drops a Banger, portadas melted, ver proyecto" data-en-aria-label="Drops a Banger, melted covers, view project" data-cursor><span class="cc-clip"><span class="cover gal" data-gallery><img src="work/drops-a-banger/mix-54.jpg" alt="Portada Banger Podcast #54" data-en-alt="Banger Podcast #54 cover" width="900" height="900" loading="eager" decoding="async" class="is-on"><img src="work/drops-a-banger/mix-55.jpg" alt="Portada Banger Podcast #55" data-en-alt="Banger Podcast #55 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-56.jpg" alt="Portada Banger Podcast #56" data-en-alt="Banger Podcast #56 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-57.jpg" alt="Portada Banger Podcast #57" data-en-alt="Banger Podcast #57 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-61.jpg" alt="Portada Banger Podcast #61" data-en-alt="Banger Podcast #61 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-62.jpg" alt="Portada Banger Podcast #62" data-en-alt="Banger Podcast #62 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-63.jpg" alt="Portada Banger Podcast #63" data-en-alt="Banger Podcast #63 cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/drops-a-banger/mix-65.jpg" alt="Portada Banger Podcast #65" data-en-alt="Banger Podcast #65 cover" width="900" height="900" loading="lazy" decoding="async"><span class="gal-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></span></span></span></button>
           <button class="cc-item" type="button" data-title="Amancay" aria-label="Amancay, ver proyecto" data-en-aria-label="Amancay, view project" data-cursor><span class="cc-clip"><span class="cover c4"><span class="cover-in"></span><span class="name"><em>Amancay</em></span></span></span></button>
         </div>
         <div class="cc-col cc-out">
-          <button class="cc-item" type="button" data-title="Altos de Gibraltar" aria-label="Altos de Gibraltar, ver proyecto" data-en-aria-label="Altos de Gibraltar, view project" data-cursor><span class="cc-clip"><span class="cover c6"><span class="cover-in"></span><span class="name">Altos de<br><em>Gibraltar</em></span></span></span></button>
+          <button class="cc-item" type="button" data-title="Patagonia Challenge — Sitio Web" data-en-data-title="Patagonia Challenge — Website" data-url="https://www.patagoniachallenge.com/" aria-label="Patagonia Challenge, sitio web, ver proyecto" data-en-aria-label="Patagonia Challenge, website, view project" data-cursor><span class="cc-clip"><span class="cover gal" data-gallery><img src="work/patagonia-challenge/home.jpg" alt="Inicio del sitio de Patagonia Challenge en computadora y celular" data-en-alt="Patagonia Challenge home page on desktop and mobile" width="1000" height="1000" loading="lazy" decoding="async" class="is-on"><img src="work/patagonia-challenge/experiencia.jpg" alt="Sección La experiencia del sitio de Patagonia Challenge" data-en-alt="Patagonia Challenge experience section" width="1000" height="1000" loading="lazy" decoding="async"><img src="work/patagonia-challenge/patagonia.jpg" alt="Sección Patagonia con video del sitio de Patagonia Challenge" data-en-alt="Patagonia Challenge Patagonia section with video" width="1000" height="1000" loading="lazy" decoding="async"><img src="work/patagonia-challenge/programa.jpg" alt="Programa día por día con mapa del sitio de Patagonia Challenge" data-en-alt="Patagonia Challenge day-by-day program with map" width="1000" height="1000" loading="lazy" decoding="async"><span class="gal-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></span></span></span></button>
           <button class="cc-item" type="button" data-title="Sanctuary — Portadas para el sello" data-en-data-title="Sanctuary — Label Artwork" aria-label="Sanctuary, portadas para el sello, ver proyecto" data-en-aria-label="Sanctuary, label artwork, view project" data-cursor><span class="cc-clip"><span class="cover gal" data-gallery><img src="work/sanctuary/the-era.jpg" alt="Portada The Era de Samer Soltan para Sanctuary" data-en-alt="The Era by Samer Soltan, Sanctuary cover" width="900" height="900" loading="lazy" decoding="async" class="is-on"><img src="work/sanctuary/uncommon.jpg" alt="Portada Uncommon de Aemygdala para Sanctuary" data-en-alt="Uncommon by Aemygdala, Sanctuary cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/sanctuary/colors-part-iii.jpg" alt="Portada Colors Part III para Sanctuary" data-en-alt="Colors Part III, Sanctuary cover" width="900" height="900" loading="lazy" decoding="async"><img src="work/sanctuary/filosofia.jpg" alt="Portada Filosofía de FAE para Sanctuary" data-en-alt="Filosofia by FAE, Sanctuary cover" width="900" height="900" loading="lazy" decoding="async"><span class="gal-bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></span></span></span></button>
         </div>
         <div class="gal-nav" id="gal-nav" hidden>
@@ -850,6 +858,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
         </div>
         <h2 class="cc-head" id="cc-head"><span>Selected work</span></h2>
         <button class="cc-back" type="button" id="cc-back" hidden><span aria-hidden="true">←</span> <span data-en="Back">Volver</span></button>
+        <a class="cc-visit" id="cc-visit" href="#" target="_blank" rel="noopener" hidden><span data-en="Visit website">Ver página web</span> <span aria-hidden="true">↗</span></a>
         <div class="cc-title-wrap" aria-live="polite"><p class="cc-title" id="cc-title"></p></div>
       </div>
     </div>
@@ -1388,6 +1397,7 @@ window.wibraWork = (() => {
   const headSpan = head.querySelector('span');
   const back = document.getElementById('cc-back');
   const title = document.getElementById('cc-title');
+  const visit = document.getElementById('cc-visit');
   const cursor = document.querySelector('.cursor');
   const mq = matchMedia('(prefers-reduced-motion: reduce)');
   let reduce = mq.matches;
@@ -1495,6 +1505,7 @@ window.wibraWork = (() => {
     title.style.transform = `translateY(${-100 * (1 - et)}%) scaleY(${1 + 2 * (1 - et)})`;
     title.style.opacity = String(et ? 1 : 0);
     back.style.opacity = String(eh);
+    if (visit) visit.style.opacity = String(eh);
   }
   function lock(on) {
     document.documentElement.style.overflow = on ? 'hidden' : '';
@@ -1518,6 +1529,7 @@ window.wibraWork = (() => {
     if (cursor) cursor.classList.remove('big-c');
     items.forEach(el => el.tabIndex = -1);
     back.hidden = false;
+    if (visit) { const u = btn.dataset.url; visit.hidden = !u; if (u) visit.href = u; }
     lock(true);
     state = 'opening'; wake();
     if (reduce) { T = total; render(); state = 'open'; }
@@ -1534,6 +1546,7 @@ window.wibraWork = (() => {
     items.forEach(el => { el.style.transform = ''; el.style.opacity = ''; el.style.zIndex = ''; el.tabIndex = 0; });
     cols.forEach(c => c.style.zIndex = '');
     head.style.transform = ''; back.style.opacity = '0'; back.hidden = true;
+    if (visit) { visit.style.opacity = '0'; visit.hidden = true; }
     title.style.opacity = '0';
     stage.classList.remove('is-open');
     if (window.wibraGal) wibraGal.hide();

@@ -241,6 +241,9 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .gal-bar i{display:block;height:100%;background:var(--cream);transform:scaleX(0);transform-origin:0 50%}
 .gal-bar span.done i{transform:scaleX(1)}
 .gal-bar span.is-on i{animation:galfill 3.4s linear forwards}
+/* en la grilla cada proyecto muestra solo su portada: la barra no corre ni se ve */
+.cc-stage:not(.is-open) .gal-bar{opacity:0}
+.cc-stage:not(.is-open) .gal-bar span.is-on i{animation:none}
 @keyframes galfill{to{transform:scaleX(1)}}
 .is-off .gal-bar i{animation-play-state:paused}
 .gal-nav{position:absolute;z-index:6;left:0;right:0;top:var(--gy,50%);transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;padding-inline:max(10px,calc(50% - var(--gw,300px) / 2 - 74px));pointer-events:none;opacity:0;transition:opacity .5s var(--ease)}
@@ -1348,7 +1351,7 @@ ${d.get('mensaje')}`;
 </script>
 <script>
 /* Counter columns: portfolio con columnas a contramano + detalle al seleccionar */
-/* Galerías dentro de una tarjeta del portfolio: pasan solas (la barra marca el tiempo) y en el detalle se pasan con flechas, teclado o swipe */
+/* Galerías dentro de una tarjeta del portfolio: en la grilla queda la portada fija; en el detalle pasan solas (la barra marca el tiempo) y con flechas, teclado o swipe */
 window.wibraGal = (() => {
   const nav = document.getElementById('gal-nav');
   const count = document.getElementById('gal-count');
@@ -1370,7 +1373,7 @@ window.wibraGal = (() => {
   }
   const gals = [...document.querySelectorAll('[data-gallery]')].map(el => {
     const g = {el, imgs: [...el.querySelectorAll('img')], segs: [...el.querySelectorAll('.gal-bar span')], i: 0};
-    g.segs.forEach(s => s.firstElementChild.addEventListener('animationend', () => go(g, g.i + 1)));
+    g.segs.forEach(s => s.firstElementChild.addEventListener('animationend', () => { if (g === active) go(g, g.i + 1); }));
     show(g, 0, -1);
     return g;
   });
@@ -1387,7 +1390,7 @@ window.wibraGal = (() => {
       return true;
     },
     close(stage) { stage.classList.remove('has-gal'); },
-    hide() { if (nav) nav.hidden = true; active = null; },
+    hide() { if (nav) nav.hidden = true; if (active) go(active, 0); active = null; },
     step(d) { if (!active) return false; go(active, active.i + d); return true; }
   };
 })();

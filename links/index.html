@@ -42,12 +42,12 @@ a{color:inherit;text-decoration:none}
 /* haces índigo y grano, como el hero de la web */
 .orbs{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden}
 .orbs i{position:absolute;aspect-ratio:1;border-radius:50%;will-change:transform}
-.orbs .o1{width:min(120vw,900px);right:-45%;top:-18%;background:radial-gradient(closest-side,rgba(91,58,230,.95) 0%,rgba(91,58,230,.55) 45%,rgba(91,58,230,.15) 75%,rgba(91,58,230,0) 100%);animation:d1 14s ease-in-out infinite alternate}
-.orbs .o2{width:min(100vw,760px);left:-40%;bottom:-22%;background:radial-gradient(closest-side,rgba(79,53,207,.9) 0%,rgba(79,53,207,.45) 50%,rgba(79,53,207,0) 100%);animation:d2 18s ease-in-out infinite alternate}
-.orbs .o3{width:min(70vw,520px);left:20%;top:30%;background:radial-gradient(closest-side,rgba(140,124,245,.35) 0%,rgba(140,124,245,.12) 55%,rgba(140,124,245,0) 100%);animation:d3 16s ease-in-out infinite alternate}
-@keyframes d1{to{transform:translate3d(-8%,6%,0) scale(1.08)}}
-@keyframes d2{to{transform:translate3d(10%,-6%,0) scale(.92)}}
-@keyframes d3{to{transform:translate3d(-6%,-8%,0) scale(1.1)}}
+.orbs .o1{width:115vmax;left:50%;top:-62vmax;margin-left:-20vmax;background:radial-gradient(closest-side,rgba(91,58,230,.95) 0%,rgba(91,58,230,.6) 38%,rgba(91,58,230,.22) 68%,rgba(91,58,230,0) 100%);animation:d1 14s ease-in-out infinite alternate}
+.orbs .o2{width:105vmax;left:50%;bottom:-66vmax;margin-left:-85vmax;background:radial-gradient(closest-side,rgba(79,53,207,.9) 0%,rgba(79,53,207,.5) 40%,rgba(79,53,207,.16) 70%,rgba(79,53,207,0) 100%);animation:d2 18s ease-in-out infinite alternate}
+.orbs .o3{width:80vmax;left:50%;top:50%;margin:-40vmax 0 0 -40vmax;background:radial-gradient(closest-side,rgba(140,124,245,.3) 0%,rgba(140,124,245,.12) 50%,rgba(140,124,245,0) 100%);animation:d3 16s ease-in-out infinite alternate}
+@keyframes d1{to{transform:translate3d(-6%,5%,0) scale(1.06)}}
+@keyframes d2{to{transform:translate3d(6%,-5%,0) scale(.94)}}
+@keyframes d3{to{transform:translate3d(-4%,-5%,0) scale(1.08)}}
 .grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 

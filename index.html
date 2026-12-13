@@ -1152,6 +1152,7 @@ ${d.get('mensaje')}`;
           body: JSON.stringify({
             _subject: 'Nuevo proyecto — ' + d.get('marca') + ' (' + d.get('nombre') + ')',
             _template: 'table', _captcha: 'false', _replyto: d.get('email'),
+            _cc: 'santiagothomasrojo@gmail.com',
             Nombre: d.get('nombre'), Marca: d.get('marca'), Email: d.get('email'),
             'Web / IG': d.get('web') || '—', Servicios: serv, Plazo: d.get('plazo') || '—',
             Mensaje: d.get('mensaje'), Idioma: i18n.lang === 'en' ? 'English' : 'Español'

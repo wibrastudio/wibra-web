@@ -230,7 +230,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .cc-stage:not(.is-open) .cc-item:hover .cc-clip,.cc-stage:not(.is-open) .cc-item:focus-visible .cc-clip{transform:scale(.92)}
 .cc-stage:not(.is-open) .cc-item:hover .cover,.cc-stage:not(.is-open) .cc-item:focus-visible .cover{transform:scale(calc(1.05/.92))}
 .cc-stage.is-open .cc-item{pointer-events:none}
-.cc-stage.is-open{touch-action:none}
+.cc-stage.is-open{touch-action:pan-y}
 /* galería dentro de una tarjeta (Drops a Banger): pasa sola, revelando cada portada de arriba hacia abajo */
 .gal{background:#0e0e0e}
 .gal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;clip-path:inset(0 0 100% 0);transform:scale(1.08);z-index:0}
@@ -1471,31 +1471,20 @@ window.wibraWork = (() => {
   function buildPlan(sel) {
     const vw = stage.clientWidth, sh = stage.clientHeight, sr = stage.getBoundingClientRect();
     const rects = items.map(el => { const r = el.getBoundingClientRect(); return {el, x: r.left - sr.left, y: r.top - sr.top, w: r.width, h: r.height}; });
-    const others = rects.filter(r => r.el !== sel && r.y + r.h > 0 && r.y < sh);
-    // las miniaturas van en fila abajo, todas a la misma altura (sirve para cualquier proporción de tarjeta)
-    const gap = vw < 600 ? 6 : 10, n = Math.max(1, others.length);
-    const ratios = others.map(r => r.w / r.h), sumR = ratios.reduce((a, b) => a + b, 0) || 1;
-    const thumbH = Math.min(sh * .13, ((vw * .92) - gap * (n - 1)) / sumR);
-    const rowW = sumR * thumbH + (n - 1) * gap;
-    const rowTop = sh - 20 - thumbH;
-    const top = vw < 760 ? 200 : 150, bottom = rowTop - 20;
+    // el proyecto abierto ocupa la pantalla; los demás se desvanecen (no se muestran abajo)
+    const top = vw < 760 ? 200 : 150, bottom = sh - (vw < 760 ? 40 : 50);
     const sr0 = rects.find(r => r.el === sel), selR = sr0 ? sr0.w / sr0.h : .75;
-    const fitH = Math.max(80, Math.min(vh * .62, vw * .86 / selR, bottom - top));
+    const fitH = Math.max(80, Math.min(vh * .74, vw * .86 / selR, bottom - top));
     const out = [];
-    let i = 0, x = (vw - rowW) / 2;
     rects.forEach(r => {
       const cx = r.x + r.w / 2, cy = r.y + r.h / 2;
       if (r.el === sel) {
         out.push({el: r.el, tx: vw / 2 - cx, ty: (top + bottom) / 2 - cy, k: fitH / r.h, o: 1, d: 0});
-      } else if (others.includes(r)) {
-        const k = thumbH / r.h, w = r.w * k;
-        out.push({el: r.el, tx: x + w / 2 - cx, ty: rowTop + thumbH / 2 - cy, k, o: 1, d: i * STAGGER});
-        x += w + gap; i++;
       } else {
         out.push({el: r.el, tx: 0, ty: 0, k: 1, o: 0, d: 0});
       }
     });
-    total = DUR + Math.max(0, i - 1) * STAGGER;
+    total = DUR;
     geo = {cy: (top + bottom) / 2, w: fitH * selR};
     return out;
   }
@@ -1515,7 +1504,8 @@ window.wibraWork = (() => {
     if (visit) visit.style.opacity = String(eh);
   }
   function lock(on) {
-    document.documentElement.style.overflow = on ? 'hidden' : '';
+    // la página sigue scrolleando con el proyecto abierto; solo se marca para el resto de la UI
+    document.documentElement.classList.toggle('cc-open', on);
   }
   function open(btn) {
     if (state !== 'closed') return;
@@ -1558,7 +1548,9 @@ window.wibraWork = (() => {
     stage.classList.remove('is-open');
     if (window.wibraGal) wibraGal.hide();
     lock(false);
-    if (Math.abs(scrollY - savedScroll) > 1) window.scrollTo({top: savedScroll, behavior: 'instant'});
+    // volver a la misma vista solo si seguimos dentro del escenario
+    const rTop = runway.getBoundingClientRect().top + scrollY;
+    if (scrollY >= rTop && scrollY <= rTop + travel && Math.abs(scrollY - savedScroll) > 1) window.scrollTo({top: savedScroll, behavior: 'instant'});
     state = 'closed'; plan = null;
     const s = selected; selected = null;
     if (s) s.focus({preventScroll: true});
@@ -1610,6 +1602,12 @@ window.wibraWork = (() => {
   addEventListener('resize', onResize);
   mq.addEventListener('change', onMotion);
   addEventListener('scroll', wake, {passive:true});
+  // si con el proyecto abierto el escenario sale de pantalla, se cierra solo sin mover la página
+  addEventListener('scroll', () => {
+    if (state === 'closed') return;
+    const r = stage.getBoundingClientRect();
+    if (r.bottom <= 0 || r.top >= innerHeight) close(true);
+  }, {passive:true});
   // otro idioma = otro largo del título: volver a medir
   if (window.wibraI18n) window.wibraI18n.on(() => { if (state !== 'closed') close(true); layout(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);

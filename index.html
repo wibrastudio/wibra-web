@@ -772,7 +772,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
     </ol>
     <a href="#contacto" class="mmenu-cta"><span data-en="Let's talk">Hablemos</span> <span aria-hidden="true">↗</span></a>
     <div class="mmenu-foot">
-      <a href="mailto:wibrastudio@gmail.com">Mail</a>
+      <a href="mailto:info@wibrastudio.com">Mail</a>
       <a href="https://wa.me/5491138090159" target="_blank" rel="noopener">WhatsApp</a>
       <a href="https://instagram.com/wibrastudio" target="_blank" rel="noopener">Instagram</a>
     </div>
@@ -922,7 +922,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
         <h2 style="margin-top:24px" data-en="Let's make&lt;br&gt;something&lt;br&gt;&lt;em&gt;bold.&lt;/em&gt;">Hagamos<br>algo que<br>se <em>note.</em></h2>
         <p class="intro" data-en="Tell us about your brand and what you have in mind. We reply within 48 business hours.">Contanos de tu marca y qué tenés en mente. Te respondemos en menos de 48 horas hábiles.</p>
         <div class="direct">
-          <a href="mailto:wibrastudio@gmail.com"><span>wibrastudio@gmail.com</span><span>Mail ↗</span></a>
+          <a href="mailto:info@wibrastudio.com"><span>info@wibrastudio.com</span><span>Mail ↗</span></a>
           <a href="https://wa.me/5491138090159" target="_blank" rel="noopener"><span>+54 9 11 3809-0159</span><span>WhatsApp ↗</span></a>
           <a href="https://instagram.com/wibrastudio" target="_blank" rel="noopener"><span>@wibrastudio</span><span>Instagram ↗</span></a>
         </div>
@@ -997,7 +997,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
     <div class="foot-row">
       <span>© 2026 WIBRA STUDIO<span class="foot-dash"> — </span><span class="foot-tag">Graphic &amp; Web Design Studio</span></span>
       <nav aria-label="Contacto" data-en-aria-label="Contact">
-        <a href="mailto:wibrastudio@gmail.com">Mail</a>
+        <a href="mailto:info@wibrastudio.com">Mail</a>
         <a href="https://wa.me/5491138090159" target="_blank" rel="noopener">WhatsApp</a>
         <a href="https://instagram.com/wibrastudio" target="_blank" rel="noopener">Instagram</a>
       </nav>
@@ -1039,7 +1039,7 @@ window.wibraI18n = (() => {
       hi: 'Hola WIBRA!', name: 'Nombre', brand: 'Marca', email: 'Email', web: 'Web / IG', need: 'Necesito', when: 'Plazo',
       subject: 'Nuevo proyecto — ',
       readyWa: 'Tu mensaje está listo. Abrilo en WhatsApp y tocá enviar (+54 9 11 3809-0159).',
-      readyMail: 'Tu mensaje está listo. Abrilo en tu mail y tocá enviar (wibrastudio@gmail.com).',
+      readyMail: 'Tu mensaje está listo. Abrilo en tu mail y tocá enviar (info@wibrastudio.com).',
       openWa: 'Abrir WhatsApp →', openMail: 'Abrir mail →', copy: 'Copiar mensaje', copied: 'Copiado', copyFail: 'No se pudo copiar',
       sending: 'Enviando…', sentMail: '¡Listo! Recibimos tu mensaje. Te respondemos a tu mail muy pronto.',
       sendFail: 'No pudimos enviarlo desde acá. Mandalo desde tu mail con este botón:'
@@ -1054,7 +1054,7 @@ window.wibraI18n = (() => {
       hi: 'Hi WIBRA!', name: 'Name', brand: 'Brand', email: 'Email', web: 'Website / IG', need: 'I need', when: 'Timeline',
       subject: 'New project — ',
       readyWa: 'Your message is ready. Open it in WhatsApp and tap send (+54 9 11 3809-0159).',
-      readyMail: 'Your message is ready. Open it in your email and hit send (wibrastudio@gmail.com).',
+      readyMail: 'Your message is ready. Open it in your email and hit send (info@wibrastudio.com).',
       openWa: 'Open WhatsApp →', openMail: 'Open Email →', copy: 'Copy message', copied: 'Copied', copyFail: 'Could not copy',
       sending: 'Sending…', sentMail: 'Done! We got your message. We will reply to your email soon.',
       sendFail: 'We could not send it from here. Send it from your email with this button:'
@@ -1290,17 +1290,17 @@ ${t('when')}: ${d.get('plazo') || '—'}
 ${d.get('mensaje')}`;
     const href = via === 'wa'
       ? 'https://wa.me/5491138090159?text=' + encodeURIComponent(body)
-      : 'mailto:wibrastudio@gmail.com?subject=' + encodeURIComponent(t('subject') + d.get('marca')) + '&body=' + encodeURIComponent(body);
+      : 'mailto:info@wibrastudio.com?subject=' + encodeURIComponent(t('subject') + d.get('marca')) + '&body=' + encodeURIComponent(body);
     ok.innerHTML = '';
     const p = document.createElement('p');
     p.textContent = via === 'wa' ? t('readyWa') : t('readyMail');
     if (via === 'mail') {
-      // envío directo a wibrastudio@gmail.com (FormSubmit)
+      // envío directo a info@wibrastudio.com (FormSubmit)
       const btn = form.querySelector('[data-via="mail"]'), lbl = btn.firstElementChild, old = lbl.textContent;
       btn.setAttribute('aria-busy', 'true'); lbl.textContent = t('sending');
       let sent = false;
       try {
-        const r = await fetch('https://formsubmit.co/ajax/wibrastudio@gmail.com', {
+        const r = await fetch('https://formsubmit.co/ajax/info@wibrastudio.com', {
           method: 'POST',
           headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
           body: JSON.stringify({

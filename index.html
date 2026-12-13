@@ -491,6 +491,10 @@ em,.it{color:var(--yellow)}
 .band{background:var(--night);border-block:1px solid var(--line);padding:22px 0}
 .track span{font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:-.03em;font-size:clamp(1.8rem,3.8vw,3.6rem)}
 .track span::after,.track span:nth-child(2n)::after{content:"✦";width:auto;height:auto;border-radius:0;background:none;color:var(--beam);font-size:.42em;vertical-align:.45em}
+/* mismo espacio a cada lado del rombo: un solo valor fijo para todas las cintas */
+.track{--gap:clamp(18px,2.4vw,44px)}
+.track span{padding-inline:0}
+.track span::after,.track span:nth-child(2n)::after{margin-left:var(--gap);margin-right:var(--gap);letter-spacing:0}
 
 /* MANIFIESTO */
 .manifesto{background:var(--night)}

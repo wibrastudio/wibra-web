@@ -516,8 +516,10 @@ em,.it{color:var(--yellow)}
 @media (max-width:760px){.foot-dash{display:none}.foot-tag{display:block;margin-top:6px}
   footer .wrap{text-align:center}
   footer .big{text-align:left}
-  .foot-row{flex-direction:column;align-items:center;gap:14px}
-  .foot-row nav{justify-content:center}}
+  .foot-row{flex-direction:column;align-items:center;gap:30px;padding-top:16px}
+  .foot-row > span{align-self:stretch;text-align:left}
+  .foot-row nav{justify-content:center}
+  .logo-slot{margin-top:10px}}
 /* logo del footer, un poco más chico */
 .logo-slot .logo{height:30px}
 /* menú: todo en mayúsculas y JetBrains Mono */
@@ -869,7 +871,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
   <section class="process" id="proceso">
     <div class="wrap">
       <div class="sec-head">
-        <h2>How we<br><em>work</em></h2>
+        <h2 data-en="How we&lt;br&gt;&lt;em&gt;work&lt;/em&gt;">Cómo<br><em>trabajamos</em></h2>
         <p data-en="A simple, close process. You talk to the people who design, from start to finish.">Un proceso simple y cercano. Hablás con quienes diseñan, de principio a fin.</p>
       </div>
       <div class="steps">
@@ -896,15 +898,15 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
     <div class="team-row">
       <figure class="member" tabindex="0">
         <img src="team/santiago.jpg" alt="Santiago Thomas Rojo" width="350" height="430" loading="lazy" decoding="async">
-        <figcaption><span class="m-name">Santiago Thomas Rojo</span><span class="label">Founder<br>Graphic &amp; Web Designer</span></figcaption>
+        <figcaption><span class="m-name">Santiago Thomas Rojo</span><span class="label" data-en="Founder&lt;br&gt;Graphic &amp;amp; Web Designer">Fundador<br>Diseñador Gráfico &amp; Web</span></figcaption>
       </figure>
       <figure class="member" tabindex="0">
         <img src="team/julieta.jpg" alt="Julieta Galichini" width="350" height="430" loading="lazy" decoding="async">
-        <figcaption><span class="m-name">Julieta Galichini</span><span class="label">Illustrator</span></figcaption>
+        <figcaption><span class="m-name">Julieta Galichini</span><span class="label" data-en="Illustrator">Ilustradora</span></figcaption>
       </figure>
       <figure class="member" tabindex="0">
         <img src="team/sergio.jpg" alt="Sergio Piana" width="350" height="430" loading="lazy" decoding="async">
-        <figcaption><span class="m-name">Sergio Piana</span><span class="label">Developer</span></figcaption>
+        <figcaption><span class="m-name">Sergio Piana</span><span class="label" data-en="Developer">Programador</span></figcaption>
       </figure>
     </div>
   </section>

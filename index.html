@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -16,8 +16,8 @@
 <meta property="og:url" content="https://wibrastudio.com/">
 <meta property="og:title" content="WIBRA STUDIO - Graphic &amp; Web Design">
 <meta property="og:description" content="Elevating brands and artists to the next level.">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="es_AR">
+<meta property="og:locale" content="es_AR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:image" content="https://wibrastudio.com/og-image.jpg">
 <meta property="og:image:secure_url" content="https://wibrastudio.com/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -756,7 +756,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
         <li><a href="#equipo" data-en="Team">Equipo</a></li>
         <li class="pill-li"><a href="#contacto" class="pill"><span data-en="Let's talk">Hablemos</span> <span aria-hidden="true">↗</span></a></li>
         <li class="lang-li"><div class="lang" role="group" aria-label="Idioma" data-en-aria-label="Language">
-          <button type="button" data-lang="en" lang="en" aria-pressed="true" aria-label="English">EN</button><span aria-hidden="true">/</span><button type="button" data-lang="es" lang="es" aria-pressed="false" aria-label="Español">ES</button>
+          <button type="button" data-lang="es" lang="es" aria-pressed="true" aria-label="Español">ES</button><span aria-hidden="true">/</span><button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
         </div></li>
         <li class="burger-li"><button type="button" class="burger" id="burger" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menú" data-en-aria-label="Open menu"><span></span><span></span></button></li>
       </ul>
@@ -1001,7 +1001,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
   <div class="wrap">
     <p class="big">Feel the<br><em>vibe.</em></p>
     <div class="foot-row">
-      <span>© 2026 WIBRA STUDIO<span class="foot-dash"> — </span><span class="foot-tag">Graphic &amp; Web Design Studio</span></span>
+      <span>© 2026 WIBRA STUDIO</span>
       <nav aria-label="Contacto" data-en-aria-label="Contact">
         <a href="mailto:info@wibrastudio.com">Mail</a>
         <a href="https://wa.me/5491138090159" target="_blank" rel="noopener">WhatsApp</a>
@@ -1104,8 +1104,8 @@ window.wibraI18n = (() => {
     if (b.dataset.lang !== lang) apply(b.dataset.lang, true);
   }));
 
-  let start = 'en';   // inglés por defecto; español desde el menú
-  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('wibra-lang') || 'en'; } catch {}
+  let start = 'es';   // español por defecto; inglés desde el menú
+  try { start = new URLSearchParams(location.search).get('lang') || localStorage.getItem('wibra-lang') || 'es'; } catch {}
   if (start === 'en') apply('en', false);
 
   return {

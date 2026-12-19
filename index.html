@@ -374,6 +374,7 @@ footer{background:var(--night);color:var(--cream);padding:clamp(90px,14vh,150px)
 /* espacio reservado para el logo oficial (PNG blanco que provee el estudio) */
 .logo-slot{display:flex;justify-content:center;margin-top:48px}
 .logo-slot .logo{height:40px;color:#fff}
+.foot-logo{display:inline-flex;align-items:center;min-height:44px;transition:opacity .3s}.foot-logo:hover{opacity:.7}
 /* logo oficial: violeta del archivo sobre claro, blanco sobre violeta u oscuro */
 .logo{display:block;height:30px;width:auto;aspect-ratio:560/172;fill:currentColor;color:#433B84;transition:color .4s var(--ease)}
 .nav.dark .logo{color:#fff}
@@ -1009,7 +1010,7 @@ html:has(.cc-stage.is-open) .wa-float,.wa-float.typing{opacity:0;transform:trans
       </nav>
     </div>
     <!-- Reemplazar por el logo oficial en blanco: <img src="logo-wibra-blanco.png" alt="WIBRA STUDIO" height="28"> -->
-    <div class="logo-slot"><svg class="logo" role="img" aria-label="WIBRA"><use href="#wibra-logo"/></svg></div>
+    <div class="logo-slot"><a href="#top" class="foot-logo" aria-label="WIBRA STUDIO, volver al inicio" data-en-aria-label="WIBRA STUDIO, back to top"><svg class="logo" role="img" aria-hidden="true"><use href="#wibra-logo"/></svg></a></div>
   </div>
 </footer>
 
